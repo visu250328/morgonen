@@ -448,7 +448,7 @@ function save(){if(state&&state.sess) state.prog[state.sess]={done:state.done,ce
 load();
 /* ---------- ljud ---------- */
 let ac=null;
-function audio(){ if(!state.sound) return null; try{ if(!ac) ac=new (window.AudioContext||window.webkitAudioContext)(); if(ac.state==='suspended') ac.resume(); }catch(e){ac=null} return ac; }
+function audio(){ if(!state.sound) return null; try{ if(!ac) ac=new (window.AudioContext||window.webkitAudioContext)(); if(ac.state==='suspended') ac.resume(); }catch(e){ac=null} if(ac&&!clipsLoading) loadClips(); return ac; }
 function tone(freq,start,dur,type='sine',vol=.25){
 const a=audio(); if(!a) return;
 const o=a.createOscillator(),g=a.createGain(); o.type=type; o.frequency.setValueAtTime(freq,a.currentTime+start);
@@ -485,8 +485,30 @@ const vs=svVoices(); if(!vs.length) return null;
 if(state.voiceURI){const m=vs.find(v=>v.voiceURI===state.voiceURI); if(m) return m;}
 return vs.slice().sort((a,b)=>voiceScore(b)-voiceScore(a))[0];
 }
-function say(text){
+/* inspelade ljud (Alva Premium från Macen); saknas filen används telefonens röst */
+const CLIPS={
+'Superbra!':'berom1','Wow!':'berom2','Snyggt!':'berom3','Toppen!':'berom4','Kanon!':'berom5','Jättebra!':'berom6','Stjärnklart!':'berom7',
+'Hurra Harald! Du är klar för förskolan!':'morgon-harald','Hurra Klas! Du är klar för förskolan!':'morgon-klas','Hurra! Harald och Klas är klara för förskolan!':'morgon-bada',
+'Hurra Harald! Du är klar för natten. Sov gott!':'kvall-harald','Hurra Klas! Du är klar för natten. Sov gott!':'kvall-klas','Hurra! Harald och Klas är klara för natten. Sov gott!':'kvall-bada',
+'Hej Harald och Klas! Så här låter jag.':'test'
+};
+const clipBuf={}; let clipsLoading=false, clipSrc=null;
+function loadClips(){
+if(clipsLoading||!ac) return; clipsLoading=true;
+Object.values(CLIPS).forEach(id=>{
+fetch('ljud/'+id+'.m4a').then(r=>{if(!r.ok) throw 0; return r.arrayBuffer();})
+.then(b=>new Promise((ok,no)=>ac.decodeAudioData(b,ok,no))).then(buf=>{clipBuf[id]=buf;}).catch(()=>{});
+});
+}
+function playClip(text){
+const id=CLIPS[text], a=audio(); if(!id||!a||!clipBuf[id]) return false;
+try{ if(clipSrc) clipSrc.stop(); }catch(e){}
+try{ speechSynthesis.cancel(); }catch(e){}
+const src=a.createBufferSource(), g=a.createGain(); g.gain.value=1; src.buffer=clipBuf[id]; src.connect(g).connect(a.destination); src.start(); clipSrc=src; return true;
+}
+function say(text,opts){
 if(!state.sound) return;
+if(!(opts&&opts.tts)&&playClip(text)) return;
 try{ const u=new SpeechSynthesisUtterance(text); u.lang='sv-SE';
 const v=bestVoice(); if(v){u.voice=v;u.lang=v.lang;}
 const nice=v&&voiceScore(v)>=150; u.rate=nice?1:.95; u.pitch=nice?1.05:1.15;
@@ -687,7 +709,8 @@ voiceSel.classList.toggle('hide',!vs.length);
 fillVoices();
 try{speechSynthesis.addEventListener('voiceschanged',fillVoices);}catch(e){}
 setTimeout(fillVoices,1500);
-voiceSel.addEventListener('change',()=>{state.voiceURI=voiceSel.value||null;save();const was=state.sound;state.sound=true;say('Hej Harald och Klas! Så här låter jag.');state.sound=was;});
+voiceSel.addEventListener('change',()=>{state.voiceURI=voiceSel.value||null;save();const was=state.sound;state.sound=true;say('Hej Harald och Klas! Så här låter jag.',{tts:true});state.sound=was;});
+document.addEventListener('pointerdown',()=>{audio();},{once:true,capture:true});
 window.__grownReady=true; grownLabels();
 soundBtn.addEventListener('click',()=>{state.sound=!state.sound;save();soundLabel();if(state.sound)tone(660,0,.15,'triangle',.25);});
 const resetBtn=document.getElementById('resetBtn'); let holdT=null;
