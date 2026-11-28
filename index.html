@@ -213,6 +213,7 @@ body.night .tab.t-harald{background:linear-gradient(160deg,#4a6cf0,#2b3fae)}
 body.night .tab.t-klas{background:linear-gradient(160deg,#25a58a,#147060)}
 body.night .gbtn{background:rgba(255,255,255,.75)}
 .gbtn.hide{display:none}
+select.gbtn{appearance:none;-webkit-appearance:none;max-width:260px;text-overflow:ellipsis}
 body.night .wcard{background:#f2f4ff}
 @media (max-width:720px){.moon{width:64px;height:64px;top:8px;right:-10px}.moon::after{width:12px;height:12px;top:34px;left:16px}}
 </style>
@@ -240,6 +241,7 @@ body.night .wcard{background:#f2f4ff}
 <button class="gbtn" id="nailsBtn">✂️ Naglar i kväll: av</button>
 <button class="gbtn" id="creamBtn">🧴 Hudkräm: av</button>
 <button class="gbtn" id="bookBtn">📚 Väljer bok: av</button>
+<select class="gbtn" id="voiceSel" aria-label="Röst"></select>
 <button class="gbtn" id="resetBtn"><span class="prog"></span><span style="position:relative">↺ Håll inne: börja om</span></button>
 </div>
 <div class="party" id="party">
@@ -464,10 +466,30 @@ for(let i=0;i<len;i++) d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3);
 const s=a.createBufferSource(), g=a.createGain(), f=a.createBiquadFilter(); f.type='lowpass'; f.frequency.value=900+Math.random()*800;
 g.gain.value=.35; s.buffer=buf; s.connect(f).connect(g).connect(a.destination); s.start();
 }
+/* röst: välj bästa svenska rösten (Premium > Förbättrad > vanlig), eller den vuxna valt */
+const NOVELTY=/eloquence|grandma|grandpa|mormor|morfar|farmor|farfar|rocko|shelley|flo|reed|sandy|bad news|bells|boing|bubbles|cellos|jester|organ|superstar|trinoids|whisper|wobble|zarvox|bahh|albert|fred|junior|kathy|ralph/i;
+function svVoices(){try{return speechSynthesis.getVoices().filter(v=>v.lang&&v.lang.toLowerCase().replace('_','-').startsWith('sv'));}catch(e){return [];}}
+function voiceScore(v){
+const id=(v.name+' '+v.voiceURI).toLowerCase(); let sc=0;
+if(/premium/.test(id)) sc+=300; else if(/enhanced|förbättrad|forbattrad|neural|natural/.test(id)) sc+=200;
+if(/siri/.test(id)) sc+=150;
+if(NOVELTY.test(v.name)) sc-=500;
+if(/alva/.test(id)) sc+=20;
+if(v.localService) sc+=10;
+if(v.lang.replace('_','-')==='sv-SE') sc+=5;
+return sc;
+}
+function voiceLabel(v){return v.name+(/premium/i.test(v.voiceURI)&&!/premium/i.test(v.name)?' (Premium)':/enhanced/i.test(v.voiceURI)&&!/enhanced|förbättrad/i.test(v.name)?' (Förbättrad)':'');}
+function bestVoice(){
+const vs=svVoices(); if(!vs.length) return null;
+if(state.voiceURI){const m=vs.find(v=>v.voiceURI===state.voiceURI); if(m) return m;}
+return vs.slice().sort((a,b)=>voiceScore(b)-voiceScore(a))[0];
+}
 function say(text){
 if(!state.sound) return;
-try{ const u=new SpeechSynthesisUtterance(text); u.lang='sv-SE'; u.rate=.95; u.pitch=1.15;
-const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith('sv')); if(v) u.voice=v;
+try{ const u=new SpeechSynthesisUtterance(text); u.lang='sv-SE';
+const v=bestVoice(); if(v){u.voice=v;u.lang=v.lang;}
+const nice=v&&voiceScore(v)>=150; u.rate=nice?1:.95; u.pitch=nice?1.05:1.15;
 speechSynthesis.cancel(); speechSynthesis.speak(u);}catch(e){}
 }
 /* ---------- rendering ---------- */
@@ -655,6 +677,17 @@ nailsBtn.addEventListener('click',()=>{state.nails=state.nails===sessKey()?null:
 bookBtn.addEventListener('click',()=>{const bt=bookTurn();const next=bt===null?'harald':bt==='harald'?'klas':null;
 state.book=next?{pid:next,date:ymd(eveDate())}:null;save();grownLabels();render();tone(next?660:440,0,.15,'triangle',.25);});
 creamBtn.addEventListener('click',()=>{state.cream=!state.cream;save();grownLabels();render();tone(state.cream?660:440,0,.15,'triangle',.25);});
+const voiceSel=document.getElementById('voiceSel');
+function fillVoices(){
+const vs=svVoices().sort((a,b)=>voiceScore(b)-voiceScore(a)); const best=vs.length?vs[0]:null;
+voiceSel.innerHTML='<option value="">🗣️ Röst: automatiskt'+(best?' ('+voiceLabel(best)+')':'')+'</option>'+vs.map(v=>`<option value="${v.voiceURI.replace(/"/g,'&quot;')}">🗣️ ${voiceLabel(v)}</option>`).join('');
+voiceSel.value=state.voiceURI&&vs.some(v=>v.voiceURI===state.voiceURI)?state.voiceURI:'';
+voiceSel.classList.toggle('hide',!vs.length);
+}
+fillVoices();
+try{speechSynthesis.addEventListener('voiceschanged',fillVoices);}catch(e){}
+setTimeout(fillVoices,1500);
+voiceSel.addEventListener('change',()=>{state.voiceURI=voiceSel.value||null;save();const was=state.sound;state.sound=true;say('Hej Harald och Klas! Så här låter jag.');state.sound=was;});
 window.__grownReady=true; grownLabels();
 soundBtn.addEventListener('click',()=>{state.sound=!state.sound;save();soundLabel();if(state.sound)tone(660,0,.15,'triangle',.25);});
 const resetBtn=document.getElementById('resetBtn'); let holdT=null;
