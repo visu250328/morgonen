@@ -212,6 +212,7 @@ body.night .p-klas{--bg:linear-gradient(160deg,#25a58a,#147060);--shadow:#0d4d42
 body.night .tab.t-harald{background:linear-gradient(160deg,#4a6cf0,#2b3fae)}
 body.night .tab.t-klas{background:linear-gradient(160deg,#25a58a,#147060)}
 body.night .gbtn{background:rgba(255,255,255,.75)}
+body.night .gbtn.on{background:#c9f2d6}
 .gbtn.hide{display:none}
 select.gbtn{appearance:none;-webkit-appearance:none;max-width:260px;text-overflow:ellipsis}
 body.night .wcard{background:#f2f4ff}
@@ -239,6 +240,7 @@ body.night .wcard{background:#f2f4ff}
 <button class="gbtn" id="soundBtn">🔊 Ljud på</button>
 <button class="gbtn" id="inhalerBtn">💨 Klas inhalator: av</button>
 <button class="gbtn" id="nailsBtn">✂️ Naglar i kväll: av</button>
+<button class="gbtn" id="noseBtn">👃 Harald näsolja: av</button>
 <button class="gbtn" id="creamBtn">🧴 Hudkräm: av</button>
 <button class="gbtn" id="bookBtn">📚 Väljer bok: av</button>
 <select class="gbtn" id="voiceSel" aria-label="Röst"></select>
@@ -276,6 +278,7 @@ const EVENING = [
 {id:'toa',   icon:'🚽', label:'Gått på toa',      say:'Gå på toaletten'},
 {id:'tander',icon:'🪥', label:'Borstat tänderna', say:'Borsta tänderna'},
 {id:'inhalator',icon:INH, label:'Tagit inhalatorn', say:'Ta inhalatorn', only:['klas'], opt:'inhalerE'},
+{id:'nasolja',icon:'<svg viewBox="0 0 64 64"><rect x="27" y="4" width="10" height="14" rx="5" fill="#7bd3ff"/><rect x="22" y="16" width="20" height="6" rx="2" fill="#3a7bff"/><rect x="18" y="22" width="28" height="36" rx="9" fill="#ffffff" stroke="#3a7bff" stroke-width="3"/><rect x="22" y="32" width="20" height="12" rx="3" fill="#ffd23f"/><circle cx="14" cy="8" r="2.5" fill="#7bd3ff"/><circle cx="48" cy="6" r="2.5" fill="#7bd3ff"/><circle cx="20" cy="2.5" r="2" fill="#7bd3ff"/><circle cx="44" cy="1.5" r="1.8" fill="#7bd3ff"/></svg>', label:'Tagit näsolja', say:'Ta näsoljan', only:['harald'], opt:'noseOil'},
 {id:'naglar',icon:'✂️', label:'Klippt naglarna',  say:'Klipp naglarna', opt:'nails'},
 {id:'kram',  icon:'🧴', label:'Smort in mig',     say:'Smörj in dig med hudkräm', opt:'cream'},
 {id:'bok',   icon:'📚', label:'Valt godnattsaga', say:'Välj en godnattsaga', book:true}
@@ -686,11 +689,11 @@ if(parts.length||rockets.length) requestAnimationFrame(tick); else {running=fals
 const soundBtn=document.getElementById('soundBtn');
 function soundLabel(){soundBtn.textContent=state.sound?'🔊 Ljud på':'🔇 Ljud av';}
 soundLabel();
-const inhalerBtn=document.getElementById('inhalerBtn'), nailsBtn=document.getElementById('nailsBtn'), bookBtn=document.getElementById('bookBtn'), creamBtn=document.getElementById('creamBtn');
+const inhalerBtn=document.getElementById('inhalerBtn'), nailsBtn=document.getElementById('nailsBtn'), bookBtn=document.getElementById('bookBtn'), creamBtn=document.getElementById('creamBtn'), noseBtn=document.getElementById('noseBtn');
 function grownLabels(){
 const ev=MODE()==='kvall', key=ev?'inhalerE':'inhaler';
 inhalerBtn.textContent='💨 Klas inhalator '+(ev?'kväll':'morgon')+': '+(state[key]?'på':'av'); inhalerBtn.classList.toggle('on',!!state[key]);
-nailsBtn.classList.toggle('hide',!ev); creamBtn.classList.toggle('hide',!ev); creamBtn.textContent='🧴 Hudkräm: '+(state.cream?'på':'av'); creamBtn.classList.toggle('on',!!state.cream); bookBtn.classList.toggle('hide',!ev);
+nailsBtn.classList.toggle('hide',!ev); creamBtn.classList.toggle('hide',!ev); noseBtn.classList.toggle('hide',!ev); noseBtn.textContent='👃 Harald näsolja: '+(state.noseOil?'på':'av'); noseBtn.classList.toggle('on',!!state.noseOil); creamBtn.textContent='🧴 Hudkräm: '+(state.cream?'på':'av'); creamBtn.classList.toggle('on',!!state.cream); bookBtn.classList.toggle('hide',!ev);
 const nOn=state.nails===sessKey(); nailsBtn.textContent='✂️ Naglar i kväll: '+(nOn?'på':'av'); nailsBtn.classList.toggle('on',nOn);
 const bt=bookTurn(); bookBtn.textContent='📚 Väljer bok i kväll: '+(bt?PLAYERS.find(p=>p.id===bt).name:'av'); bookBtn.classList.toggle('on',!!bt);
 }
@@ -698,6 +701,7 @@ inhalerBtn.addEventListener('click',()=>{const key=MODE()==='kvall'?'inhalerE':'
 nailsBtn.addEventListener('click',()=>{state.nails=state.nails===sessKey()?null:sessKey();save();grownLabels();render();tone(state.nails?660:440,0,.15,'triangle',.25);});
 bookBtn.addEventListener('click',()=>{const bt=bookTurn();const next=bt===null?'harald':bt==='harald'?'klas':null;
 state.book=next?{pid:next,date:ymd(eveDate())}:null;save();grownLabels();render();tone(next?660:440,0,.15,'triangle',.25);});
+noseBtn.addEventListener('click',()=>{state.noseOil=!state.noseOil;save();grownLabels();render();tone(state.noseOil?660:440,0,.15,'triangle',.25);});
 creamBtn.addEventListener('click',()=>{state.cream=!state.cream;save();grownLabels();render();tone(state.cream?660:440,0,.15,'triangle',.25);});
 const voiceSel=document.getElementById('voiceSel');
 function fillVoices(){
