@@ -214,6 +214,26 @@ body.night .tab.t-klas{background:linear-gradient(160deg,#25a58a,#147060)}
 body.night .gbtn{background:rgba(255,255,255,.75)}
 body.night .gbtn.on{background:#c9f2d6}
 .gbtn.hide{display:none}
+.adult{position:fixed;inset:0;z-index:46;display:none;place-items:center;background:rgba(20,10,60,.55);padding:16px}
+.adult.show{display:grid}
+.adult .abox{background:#fff;border-radius:26px;padding:20px 18px;max-width:560px;width:100%;text-align:center;color:#2b2350;animation:zoom .35s cubic-bezier(.3,1.6,.5,1);max-height:90vh;overflow:auto}
+.adult h3{margin:0 0 12px;font-size:24px}
+.adult .gq{font-size:36px;font-weight:700;margin:6px 0 12px}
+.adult input{font-family:inherit;font-size:30px;width:160px;text-align:center;padding:8px;border-radius:16px;border:3px solid #c4cbe0;outline:none;user-select:text;-webkit-user-select:text}
+.adult input:focus{border-color:#3a7bff}
+.adult .gerr{color:#e0457b;font-weight:600;min-height:22px;margin:8px 0}
+.adult .arow{display:flex;gap:10px;justify-content:center;margin-top:10px}
+.adult .abtn{font-family:inherit;font-size:20px;font-weight:700;border:none;border-radius:99px;padding:10px 26px;background:#3a7bff;color:#fff;box-shadow:0 5px 0 #2a58c4;cursor:pointer}
+.adult .abtn.sec{background:#eef1ff;color:#2b2350;box-shadow:0 5px 0 #c4cbe0}
+.adult .alist{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0 4px}
+.adult .gbtn,body.night .adult .gbtn{background:#eef1ff;font-size:15px;padding:9px 14px;opacity:1}
+.adult .gbtn.on,body.night .adult .gbtn.on{background:#c9f2d6}
+.adult .ahint{font-size:13px;color:#7a84a8;margin:8px 0 0}
+.adult .modesw,body.night .adult .modesw{background:#eef1ff;margin:0}
+.adult .modesw button,body.night .adult .modesw button{color:#24527a}
+.adult .modesw button.active,body.night .adult .modesw button.active{background:#fff;color:#2b2350}
+.shake{animation:shake .4s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
 select.gbtn{appearance:none;-webkit-appearance:none;max-width:260px;text-overflow:ellipsis}
 body.night .wcard{background:#f2f4ff}
 @media (max-width:720px){.moon{width:64px;height:64px;top:8px;right:-10px}.moon::after{width:12px;height:12px;top:34px;left:16px}}
@@ -231,12 +251,22 @@ body.night .wcard{background:#f2f4ff}
 <header>
 <h1 id="title">☀️ Morgonuppdraget ☀️</h1>
 <div class="sub" id="today"></div>
-<div class="modesw" id="modesw"><button data-m="morgon">☀️ Morgon</button><button data-m="kvall">🌙 Kväll</button></div>
 </header>
 <section class="weather" id="weather"></section>
 <nav class="tabs" id="tabs"></nav>
 <main id="players"></main>
-<div class="grown">
+<div class="grown"><button class="gbtn" id="adultBtn">⚙️ Vuxna</button></div>
+<div class="adult" id="gate"><div class="abox">
+<h3>🔒 Bara för vuxna</h3>
+<p class="gq" id="gateQ"></p>
+<input id="gateIn" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" placeholder="Svar">
+<p class="gerr" id="gateErr"></p>
+<div class="arow"><button class="abtn sec" id="gateNo">Avbryt</button><button class="abtn" id="gateOk">OK</button></div>
+</div></div>
+<div class="adult" id="adultPanel"><div class="abox">
+<h3>⚙️ Vuxeninställningar</h3>
+<div class="modesw" id="modesw"><button data-m="morgon">☀️ Morgon</button><button data-m="kvall">🌙 Kväll</button></div>
+<div class="alist">
 <button class="gbtn" id="soundBtn">🔊 Ljud på</button>
 <button class="gbtn" id="inhalerBtn">💨 Klas inhalator: av</button>
 <button class="gbtn" id="nailsBtn">✂️ Naglar i kväll: av</button>
@@ -246,6 +276,9 @@ body.night .wcard{background:#f2f4ff}
 <select class="gbtn" id="voiceSel" aria-label="Röst"></select>
 <button class="gbtn" id="resetBtn"><span class="prog"></span><span style="position:relative">↺ Håll inne: börja om</span></button>
 </div>
+<p class="ahint">Kvällens val (naglar, näsolja, hudkräm, bok) syns i kvällsläget.</p>
+<div class="arow"><button class="abtn" id="adultClose">Klar</button></div>
+</div></div>
 <div class="party" id="party">
 <div class="card">
 <div class="big" id="partyBig">🏆</div>
@@ -624,7 +657,8 @@ function celebrate(pid){
 const p=PLAYERS.find(x=>x.id===pid);
 const both=PLAYERS.every(x=>count(x.id)===tasksFor(x.id).length);
 const ev=MODE()==='kvall';
-document.getElementById('partyBig').textContent=both?(ev?'🌙':'🏆'):state.animal[pid];
+const other=PLAYERS.find(x=>x.id!==pid).id;
+document.getElementById('partyBig').textContent=both?state.animal[pid]+state.animal[other]:state.animal[pid];
 document.getElementById('partyTitle').textContent=both?(ev?'Båda är klara för natten!':'Båda är klara!'):(ev?'Sov gott '+p.name+'!':'Bra jobbat '+p.name+'!');
 document.getElementById('partyText').textContent=ev?(both?'Harald och Klas är redo för sängen!':'Du är redo för sängen!'):(both?'Harald och Klas är redo för förskolan!':'Du är redo för förskolan!');
 document.getElementById('partyStars').innerHTML=tasksFor(pid).map((t,i)=>`<span style="animation-delay:${.3+i*.15}s">⭐</span>`).join('');
@@ -715,6 +749,19 @@ try{speechSynthesis.addEventListener('voiceschanged',fillVoices);}catch(e){}
 setTimeout(fillVoices,1500);
 voiceSel.addEventListener('change',()=>{state.voiceURI=voiceSel.value||null;save();const was=state.sound;state.sound=true;say('Hej Harald och Klas! Så här låter jag.',{tts:true});state.sound=was;});
 document.addEventListener('pointerdown',()=>{audio();},{once:true,capture:true});
+/* vuxenlås: räkna ut ett tal */
+const gate=document.getElementById('gate'), panel=document.getElementById('adultPanel'), gIn=document.getElementById('gateIn');
+let gAns=0;
+function newQ(){const a=12+Math.floor(Math.random()*8), b=6+Math.floor(Math.random()*4); gAns=a*b; document.getElementById('gateQ').textContent=a+' × '+b+' = ?'; gIn.value=''; document.getElementById('gateErr').textContent='';}
+document.getElementById('adultBtn').addEventListener('click',()=>{newQ();gate.classList.add('show');setTimeout(()=>gIn.focus(),100);});
+function tryGate(){
+if(parseInt(gIn.value,10)===gAns){gate.classList.remove('show');gIn.blur();grownLabels();fillVoices();panel.classList.add('show');tone(880,0,.12,'triangle',.2);}
+else{const box=gate.querySelector('.abox');box.classList.remove('shake');void box.offsetWidth;box.classList.add('shake');newQ();document.getElementById('gateErr').textContent='Fel svar – prova det nya talet';tone(300,0,.15,'triangle',.2);}
+}
+document.getElementById('gateOk').addEventListener('click',tryGate);
+gIn.addEventListener('keydown',e=>{if(e.key==='Enter')tryGate();});
+document.getElementById('gateNo').addEventListener('click',()=>{gate.classList.remove('show');gIn.blur();});
+document.getElementById('adultClose').addEventListener('click',()=>panel.classList.remove('show'));
 window.__grownReady=true; grownLabels();
 soundBtn.addEventListener('click',()=>{state.sound=!state.sound;save();soundLabel();if(state.sound)tone(660,0,.15,'triangle',.25);});
 const resetBtn=document.getElementById('resetBtn'); let holdT=null;
