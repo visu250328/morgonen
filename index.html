@@ -214,6 +214,19 @@ body.night .tab.t-klas{background:linear-gradient(160deg,#25a58a,#147060)}
 body.night .gbtn{background:rgba(255,255,255,.75)}
 body.night .gbtn.on{background:#c9f2d6}
 .gbtn.hide{display:none}
+/* vintertema (specialdagar) */
+.snowlayer{display:none;position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+body.winter .snowlayer{display:block}
+.snowlayer .flake{position:absolute;top:-30px;color:#fff;text-shadow:0 0 4px rgba(120,160,220,.6);animation:fall linear infinite}
+@keyframes fall{to{transform:translate(var(--dx),110vh) rotate(360deg)}}
+.snowlayer .snowman{position:absolute;bottom:18px;font-size:46px;filter:drop-shadow(0 3px 2px rgba(0,0,0,.2))}
+.snowlayer .skier{position:absolute;bottom:40px;font-size:40px;animation:ski 18s linear infinite;filter:drop-shadow(0 3px 2px rgba(0,0,0,.2))}
+@keyframes ski{0%{left:-60px;transform:translateY(-30px)}50%{transform:translateY(10px)}100%{left:105vw;transform:translateY(-20px)}}
+body.winter .hills path:first-child{fill:#eaf4ff}
+body.winter .hills path:last-child{fill:#ffffff}
+body.night.winter .hills path:first-child{fill:#b9c8e8}
+body.night.winter .hills path:last-child{fill:#d6e1f5}
+@media (max-width:720px){.snowlayer .snowman{font-size:34px;bottom:8px}.snowlayer .skier{font-size:30px;bottom:24px}}
 .adult{position:fixed;inset:0;z-index:46;display:none;place-items:center;background:rgba(20,10,60,.55);padding:16px}
 .adult.show{display:grid}
 .adult .abox{background:#fff;border-radius:26px;padding:20px 18px;max-width:560px;width:100%;text-align:center;color:#2b2350;animation:zoom .35s cubic-bezier(.3,1.6,.5,1);max-height:90vh;overflow:auto}
@@ -243,6 +256,7 @@ body.night .wcard{background:#f2f4ff}
 <div class="sun"></div>
 <div class="moon"></div>
 <div class="nightsky" id="nightsky"></div>
+<div class="snowlayer" id="winter"></div>
 <div class="cloud c1"></div><div class="cloud c2"></div>
 <svg class="hills" viewBox="0 0 1200 120" preserveAspectRatio="none">
 <path d="M0 70 Q150 10 300 60 T600 55 T900 50 T1200 60 V120 H0Z" fill="#9be38b"/>
@@ -344,7 +358,20 @@ const PLAYERS = [
 const ANIMALS = ['🪸','🦀','🦁','🐻','🐯','🐶','🐱','🐰','🦊','🐼','🐸','🐵','🦄','🐲','🦖','🐧','🐨','🚀','🚗','🚒','🦕','🐙'];
 const PRAISE = ['Superbra!','Wow!','Snyggt!','Toppen!','Kanon!','Jättebra!','Stjärnklart!'];
 /* ---------- väder (uppdateras automatiskt varje kväll) ---------- */
-const LAT=59.3667, LON=18.15, PLACE='Lidingö';
+/* ---------- specialdagar: resor m.m. Lägg till eller ta bort datum här. Dagar som inte finns i listan går som vanligt. ---------- */
+const HOME={name:'Lidingö',lat:59.3667,lon:18.15};
+const ARE={name:'Åre',lat:63.399,lon:13.0815};
+const SKI=['baselayer','skisocks','fleece','skipants','skiboots','skijacket','neck','helmetcap','helmet','goggles','mittens'];
+const SPECIALS={
+'2026-12-10':{theme:'winter',place:ARE,dest:'att åka till Åre',goal:'🏔️',finish:'🚗 Redo att åka till Åre! 🏔️',sub:' – idag åker vi till Åre! 🚗',clothes:['jacket','beanie','mittens','sneakers'],tip:'Resdag! Bilkläder idag – skidkläderna åker i bagaget.'},
+'2026-12-11':{theme:'winter',place:ARE,dest:'för skidbacken',goal:'⛷️',finish:'⛷️ Redo för skidbacken! ⛷️',sub:' – skiddag i Åre! ⛷️',clothes:SKI,tip:'Skiddag! Underställ och skidstrumpor först, hjälm och vantar sist.'},
+'2026-12-12':{theme:'winter',place:ARE,dest:'för skidbacken',goal:'⛷️',finish:'⛷️ Redo för skidbacken! ⛷️',sub:' – skiddag i Åre! ⛷️',clothes:SKI,tip:'Skiddag! Underställ och skidstrumpor först, hjälm och vantar sist.'},
+'2026-12-13':{theme:'winter',place:ARE}
+};
+function specialFor(iso){return SPECIALS[iso]||null;}
+function weatherDate(){const d=new Date(); if(d.getHours()>=17) d.setDate(d.getDate()+1); return d;}
+function placeFor(d){const sp=specialFor(isoDate(d)); return (sp&&sp.place)||HOME;}
+function todaySpecial(){return specialFor(isoDate(new Date()));}
 let WEATHER=null; // {date, place, updated, source, hours:[{h,t,f,p,type,icon}]}
 const WKEY='morgonuppdraget-weather';
 try{ WEATHER=JSON.parse(localStorage.getItem(WKEY))||null; }catch(e){}
@@ -354,8 +381,10 @@ if(c<=1) return 'sun'; if(c===2) return 'partly'; if(c===3) return 'cloud'; if(c
 if([56,57,66,67].includes(c)) return 'sleet'; if((c>=71&&c<=77)||c===85||c===86) return 'snow';
 if(c>=95) return 'thunder'; if((c>=51&&c<=65)||(c>=80&&c<=82)) return 'rain'; return 'cloud';
 }
+let lastWKey='';
 async function fetchWeather(){
-const url=`https://api.open-meteo.com/v1/forecast?latitude=${LAT}&longitude=${LON}`+
+const P=placeFor(weatherDate()); lastWKey=isoDate(weatherDate())+P.name;
+const url=`https://api.open-meteo.com/v1/forecast?latitude=${P.lat}&longitude=${P.lon}`+
 `&hourly=temperature_2m,apparent_temperature,precipitation,rain,showers,snowfall,weather_code&timezone=Europe%2FStockholm&forecast_days=2`;
 try{
 const r=await fetch(url,{cache:'no-store'}); if(!r.ok) throw new Error(r.status);
@@ -367,7 +396,7 @@ const type=snow>0&&rain>0?'sleet':snow>0?'snow':rain>0?(icon==='sleet'?'sleet':'
 (days[d]=days[d]||[]).push({h,t:H.temperature_2m[i],f:H.apparent_temperature[i],p:H.precipitation[i]||0,type,icon});
 });
 const now=new Date();
-WEATHER={days,place:PLACE,source:'Open-Meteo',updated:now.toLocaleTimeString('sv-SE',{hour:'2-digit',minute:'2-digit'})+' '+now.toLocaleDateString('sv-SE',{day:'numeric',month:'short'})};
+WEATHER={days,place:P.name,source:'Open-Meteo',updated:now.toLocaleTimeString('sv-SE',{hour:'2-digit',minute:'2-digit'})+' '+now.toLocaleDateString('sv-SE',{day:'numeric',month:'short'})};
 try{localStorage.setItem(WKEY,JSON.stringify(WEATHER));}catch(e){}
 renderWeather(); render();
 }catch(e){ /* offline: behåll senast sparade prognos */ }
@@ -396,12 +425,23 @@ bootsF:{i:SVG.boots,l:'Fodrade stövlar'},
 shoes:{i:'👟',l:'Skor'},
 cap:{i:'🧢',l:'Keps'},
 sun:{i:'🧴',l:'Solkräm'},
-wool:{i:'🧦',l:'Ullunderställ'}
+wool:{i:'🧦',l:'Ullunderställ'},
+sneakers:{i:'👟',l:'Sneakers'},
+baselayer:{i:'👕',l:'Underställ'},
+skisocks:{i:'🧦',l:'Skidstrumpor'},
+fleece:{i:'🐑',l:'Fleecekläder'},
+skipants:{i:'👖',l:'Skidbyxor'},
+skiboots:{i:'🥾',l:'Pjäxor'},
+skijacket:{i:'🧥',l:'Skidjacka'},
+neck:{i:'🧣',l:'Halskrage'},
+helmetcap:{i:SVG.beanie,l:'Hjälmmössa'},
+helmet:{i:'⛑️',l:'Hjälm'},
+goggles:{i:'🥽',l:'Skidglasögon'}
 };
 function weatherToday(){
 if(!WEATHER||!WEATHER.days) return null;
-const now=new Date(); let d=new Date(now), tomorrow=false;
-if(now.getHours()>=17){ d.setDate(d.getDate()+1); tomorrow=true; }
+const d=weatherDate(), tomorrow=isoDate(d)!==isoDate(new Date());
+if(WEATHER.place!==placeFor(d).name) return null;
 const hours=WEATHER.days[isoDate(d)]; if(!hours||!hours.length) return null;
 return {hours,tomorrow,place:WEATHER.place,source:WEATHER.source,updated:WEATHER.updated};
 }
@@ -435,8 +475,11 @@ return {items:it,tips,cold,rainy,snowy};
 }
 function renderWeather(){
 const box=document.getElementById('weather'); const w=weatherToday();
-if(!w){ box.innerHTML='<div class="wcard"><div class="wicon">🌤️</div><div class="wclothes"><div class="h">Hämtar väderprognosen…</div><div class="wtip">Saknas internet? Titta ut genom fönstret och välj kläder själva idag!</div></div></div>'; WEAR=null; return; }
-const rec=recommend(w); WEAR=rec;
+if(!w){ box.innerHTML='<div class="wcard"><div class="wicon">🌤️</div><div class="wclothes"><div class="h">Hämtar väderprognosen…</div><div class="wtip">Saknas internet? Titta ut genom fönstret och välj kläder själva idag!</div></div></div>'; const sp0=specialFor(isoDate(weatherDate())); WEAR=sp0&&sp0.clothes?{items:sp0.clothes,tips:[sp0.tip]}:null;
+if(WEAR) box.innerHTML=`<div class="wcard"><div class="wicon">🌤️</div><div class="wclothes"><div class="h">👀 Det här ska vi ha på oss:</div><div class="chips">${WEAR.items.map(k=>`<span class="chip"><span class="ci">${ITEMS[k].i}</span>${ITEMS[k].l}</span>`).join('')}</div><div class="wtip">💡 ${WEAR.tips.join(' ')}</div><div class="wsrc">Hämtar väderprognosen…</div></div></div>`;
+return; }
+const spw=specialFor(isoDate(weatherDate()));
+let rec=recommend(w); if(spw&&spw.clothes) rec={...(rec||{}),items:spw.clothes,tips:[spw.tip]}; WEAR=rec;
 const m=w.hours.find(h=>h.h===7)||w.hours[0];
 const pick=[7,10,13,16].map(h=>w.hours.find(x=>x.h===h)).filter(Boolean);
 const lbl={7:'Morgon',10:'Förmiddag',13:'Lunch',16:'Hämtning'};
@@ -577,13 +620,13 @@ el.innerHTML=`
 <div class="fill"></div><div class="lane"></div>
 ${tasksFor(p.id).map((t,i,a)=>`<div class="dot" style="left:calc(6px + (100% - 104px) * ${(i+1)/a.length} + 22px)"></div>`).join('')}
 <div class="runner">${state.animal[p.id]}</div>
-<div class="goal">${MODE()==='kvall'?'🛏️':'🏫'}</div>
+<div class="goal">${MODE()==='kvall'?'🛏️':((todaySpecial()||{}).goal||'🏫')}</div>
 </div>
 <div class="tasks">
 ${tasksFor(p.id).map(t=>`<button class="task" data-p="${p.id}" data-t="${t.id}">
 <span class="icon">${t.icon}</span><span class="lblwrap"><span class="label">${t.label}</span>${t.id==='ute'&&WEAR?`<span class="wear">${WEAR.items.map(k=>ITEMS[k].i).join('')}</span>`:''}</span><span class="check"></span></button>`).join('')}
 </div>
-<div class="finish">${MODE()==='kvall'?'😴 Klar för sängen! 🌙':'🎉 Klar för förskolan! 🎉'}</div>`;
+<div class="finish">${MODE()==='kvall'?'😴 Klar för sängen! 🌙':((todaySpecial()||{}).finish||'🎉 Klar för förskolan! 🎉')}</div>`;
 main.appendChild(el);
 update(p.id,false);
 });
@@ -607,8 +650,9 @@ if(document.getElementById('tabs').children.length) renderTabs();
 function applyMode(){
 const ev=MODE()==='kvall';
 document.body.classList.toggle('night',ev);
+const th=specialFor(isoDate(new Date())); document.body.classList.toggle('winter',!!(th&&th.theme==='winter'));
 document.getElementById('title').textContent=ev?'🌙 Kvällsuppdraget ⭐':'☀️ Morgonuppdraget ☀️';
-document.getElementById('today').textContent=new Date().toLocaleDateString('sv-SE',{weekday:'long',day:'numeric',month:'long'}).replace(/^./,c=>c.toUpperCase())+(ev?' – snart dags att sova!':' – klara, färdiga, gå!');
+document.getElementById('today').textContent=new Date().toLocaleDateString('sv-SE',{weekday:'long',day:'numeric',month:'long'}).replace(/^./,c=>c.toUpperCase())+(ev?' – snart dags att sova!':((todaySpecial()&&todaySpecial().sub)||' – klara, färdiga, gå!'));
 document.querySelectorAll('#modesw button').forEach(b=>b.classList.toggle('active',b.dataset.m===MODE()));
 document.querySelector('meta[name=theme-color]').setAttribute('content',ev?'#0b1340':'#7fd3ff');
 if(window.__grownReady) grownLabels();
@@ -619,6 +663,11 @@ const b=e.target.closest('button'); if(!b) return;
 manualMode=b.dataset.m===autoMode()?null:{mode:b.dataset.m,auto:autoMode()};
 syncSession(); save(); applyMode(); render(); tone(b.dataset.m==='kvall'?440:660,0,.15,'triangle',.25);
 });
+(function(){const w=document.getElementById('winter');let h='';
+for(let i=0;i<40;i++){const sz=(10+Math.random()*16).toFixed(0);h+=`<span class="flake" style="left:${(Math.random()*100).toFixed(1)}%;font-size:${sz}px;animation-duration:${(7+Math.random()*9).toFixed(1)}s;animation-delay:-${(Math.random()*15).toFixed(1)}s;--dx:${(Math.random()*80-40).toFixed(0)}px">❄</span>`;}
+h+='<span class="snowman" style="left:4%">⛄</span><span class="snowman" style="right:6%">⛄</span><span class="snowman" style="left:46%;font-size:30px;bottom:30px">☃️</span>';
+h+='<span class="skier">⛷️</span><span class="skier" style="animation-delay:-9s;animation-duration:22s">🏂</span>';
+w.innerHTML=h;})();
 applyMode();
 main.addEventListener('click',e=>{
 const av=e.target.closest('.avatar'); if(av){openPicker(av.dataset.p);return;}
@@ -660,10 +709,11 @@ const ev=MODE()==='kvall';
 const other=PLAYERS.find(x=>x.id!==pid).id;
 document.getElementById('partyBig').textContent=both?state.animal[pid]+state.animal[other]:state.animal[pid];
 document.getElementById('partyTitle').textContent=both?(ev?'Båda är klara för natten!':'Båda är klara!'):(ev?'Sov gott '+p.name+'!':'Bra jobbat '+p.name+'!');
-document.getElementById('partyText').textContent=ev?(both?'Harald och Klas är redo för sängen!':'Du är redo för sängen!'):(both?'Harald och Klas är redo för förskolan!':'Du är redo för förskolan!');
+const dest=(todaySpecial()&&todaySpecial().dest)||'för förskolan';
+document.getElementById('partyText').textContent=ev?(both?'Harald och Klas är redo för sängen!':'Du är redo för sängen!'):(both?'Harald och Klas är redo '+dest+'!':'Du är redo '+dest+'!');
 document.getElementById('partyStars').innerHTML=tasksFor(pid).map((t,i)=>`<span style="animation-delay:${.3+i*.15}s">⭐</span>`).join('');
 party.classList.add('show');
-sndFanfare(); say(ev?(both?'Hurra! Harald och Klas är klara för natten. Sov gott!':'Hurra '+p.name+'! Du är klar för natten. Sov gott!'):(both?'Hurra! Harald och Klas är klara för förskolan!':'Hurra '+p.name+'! Du är klar för förskolan!'));
+sndFanfare(); say(ev?(both?'Hurra! Harald och Klas är klara för natten. Sov gott!':'Hurra '+p.name+'! Du är klar för natten. Sov gott!'):(dest!=='för förskolan'?(both?'Hurra! Harald och Klas är redo '+dest+'!':'Hurra '+p.name+'! Du är redo '+dest+'!'):(both?'Hurra! Harald och Klas är klara för förskolan!':'Hurra '+p.name+'! Du är klar för förskolan!')));
 fireworksOn=true; confetti(160);
 let k=0; const iv=setInterval(()=>{ if(!fireworksOn||k++>(both?22:12)){clearInterval(iv);return;} launch(); },380);
 }
@@ -772,7 +822,7 @@ function endHold(){clearTimeout(holdT);resetBtn.classList.remove('holding');}
 resetBtn.addEventListener('pointerdown',startHold);
 ['pointerup','pointerleave','pointercancel'].forEach(ev=>resetBtn.addEventListener(ev,endHold));
 /* ny dag medan sidan står öppen */
-function tickMode(){ if(sessKey()!==state.sess){ syncSession(); save(); applyMode(); renderWeather(); render(); } }
+function tickMode(){ if(sessKey()!==state.sess){ syncSession(); save(); applyMode(); renderWeather(); render(); } if(isoDate(weatherDate())+placeFor(weatherDate()).name!==lastWKey){ renderWeather(); render(); fetchWeather(); } }
 setInterval(tickMode,60000);
 renderWeather();
 render();
