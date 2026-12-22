@@ -373,6 +373,8 @@ function specialFor(iso){return SPECIALS[iso]||null;}
 function weatherDate(){const d=new Date(); if(d.getHours()>=17) d.setDate(d.getDate()+1); return d;}
 function placeFor(d){const sp=specialFor(isoDate(d)); return (sp&&sp.place)||HOME;}
 function todaySpecial(){return specialFor(isoDate(new Date()));}
+/* dagens texter: specialdag > helg > vanlig förskoledag */
+function dayText(){const d=new Date(), wk=d.getDay()===0||d.getDay()===6; const base=wk?{dest:'för dagen',finish:'🎉 Redo för dagen! 🎉',goal:'🎈',sub:' – det är helg! 🎈'}:{}; return Object.assign({},base,todaySpecial()||{});}
 let WEATHER=null; // {date, place, updated, source, hours:[{h,t,f,p,type,icon}]}
 const WKEY='morgonuppdraget-weather';
 try{ WEATHER=JSON.parse(localStorage.getItem(WKEY))||null; }catch(e){}
@@ -621,13 +623,13 @@ el.innerHTML=`
 <div class="fill"></div><div class="lane"></div>
 ${tasksFor(p.id).map((t,i,a)=>`<div class="dot" style="left:calc(6px + (100% - 104px) * ${(i+1)/a.length} + 22px)"></div>`).join('')}
 <div class="runner">${state.animal[p.id]}</div>
-<div class="goal">${MODE()==='kvall'?'🛏️':((todaySpecial()||{}).goal||'🏫')}</div>
+<div class="goal">${MODE()==='kvall'?'🛏️':(dayText().goal||'🏫')}</div>
 </div>
 <div class="tasks">
 ${tasksFor(p.id).map(t=>`<button class="task" data-p="${p.id}" data-t="${t.id}">
 <span class="icon">${t.icon}</span><span class="lblwrap"><span class="label">${t.label}</span>${t.id==='ute'&&WEAR?`<span class="wear">${WEAR.items.map(k=>ITEMS[k].i).join('')}</span>`:''}</span><span class="check"></span></button>`).join('')}
 </div>
-<div class="finish">${MODE()==='kvall'?'😴 Klar för sängen! 🌙':((todaySpecial()||{}).finish||'🎉 Klar för förskolan! 🎉')}</div>`;
+<div class="finish">${MODE()==='kvall'?'😴 Klar för sängen! 🌙':(dayText().finish||'🎉 Klar för förskolan! 🎉')}</div>`;
 main.appendChild(el);
 update(p.id,false);
 });
@@ -653,7 +655,7 @@ const ev=MODE()==='kvall';
 document.body.classList.toggle('night',ev);
 const th=specialFor(isoDate(new Date())); document.body.classList.toggle('winter',!!(th&&th.theme==='winter'));
 document.getElementById('title').textContent=ev?'🌙 Kvällsuppdraget ⭐':'☀️ Morgonuppdraget ☀️';
-document.getElementById('today').textContent=new Date().toLocaleDateString('sv-SE',{weekday:'long',day:'numeric',month:'long'}).replace(/^./,c=>c.toUpperCase())+(ev?' – snart dags att sova!':((todaySpecial()&&todaySpecial().sub)||' – klara, färdiga, gå!'));
+document.getElementById('today').textContent=new Date().toLocaleDateString('sv-SE',{weekday:'long',day:'numeric',month:'long'}).replace(/^./,c=>c.toUpperCase())+(ev?' – snart dags att sova!':(dayText().sub||' – klara, färdiga, gå!'));
 document.querySelectorAll('#modesw button').forEach(b=>b.classList.toggle('active',b.dataset.m===MODE()));
 document.querySelector('meta[name=theme-color]').setAttribute('content',ev?'#0b1340':'#7fd3ff');
 if(window.__grownReady) grownLabels();
@@ -710,7 +712,7 @@ const ev=MODE()==='kvall';
 const other=PLAYERS.find(x=>x.id!==pid).id;
 document.getElementById('partyBig').textContent=both?state.animal[pid]+state.animal[other]:state.animal[pid];
 document.getElementById('partyTitle').textContent=both?(ev?'Båda är klara för natten!':'Båda är klara!'):(ev?'Sov gott '+p.name+'!':'Bra jobbat '+p.name+'!');
-const dest=(todaySpecial()&&todaySpecial().dest)||'för förskolan';
+const dest=dayText().dest||'för förskolan';
 document.getElementById('partyText').textContent=ev?(both?'Harald och Klas är redo för sängen!':'Du är redo för sängen!'):(both?'Harald och Klas är redo '+dest+'!':'Du är redo '+dest+'!');
 document.getElementById('partyStars').innerHTML=tasksFor(pid).map((t,i)=>`<span style="animation-delay:${.3+i*.15}s">⭐</span>`).join('');
 party.classList.add('show');
@@ -803,7 +805,7 @@ document.addEventListener('pointerdown',()=>{audio();},{once:true,capture:true})
 /* vuxenlås: räkna ut ett tal */
 const gate=document.getElementById('gate'), panel=document.getElementById('adultPanel'), gIn=document.getElementById('gateIn');
 let gAns=0;
-function newQ(){const a=12+Math.floor(Math.random()*8), b=6+Math.floor(Math.random()*4); gAns=a*b; document.getElementById('gateQ').textContent=a+' × '+b+' = ?'; gIn.value=''; document.getElementById('gateErr').textContent='';}
+function newQ(){let a,b; do{a=3+Math.floor(Math.random()*8); b=3+Math.floor(Math.random()*8);}while(a*b>40); gAns=a*b; document.getElementById('gateQ').textContent=a+' × '+b+' = ?'; gIn.value=''; document.getElementById('gateErr').textContent='';}
 document.getElementById('adultBtn').addEventListener('click',()=>{newQ();gate.classList.add('show');setTimeout(()=>gIn.focus(),100);});
 function tryGate(){
 if(parseInt(gIn.value,10)===gAns){gate.classList.remove('show');gIn.blur();grownLabels();fillVoices();panel.classList.add('show');tone(880,0,.12,'triangle',.2);}
