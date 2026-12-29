@@ -245,6 +245,50 @@ body.night.winter .hills path:last-child{fill:#d6e1f5}
 .adult .modesw,body.night .adult .modesw{background:#eef1ff;margin:0}
 .adult .modesw button,body.night .adult .modesw button{color:#24527a}
 .adult .modesw button.active,body.night .adult .modesw button.active{background:#fff;color:#2b2350}
+/* egna firanden per gubbe */
+.party .big{position:relative;display:flex;gap:10px;justify-content:center;align-items:flex-end;min-height:1.1em}
+.party .big .pa{display:inline-block;will-change:transform}
+.fx-emo{position:fixed;z-index:48;pointer-events:none;font-size:34px;line-height:1}
+.fx-emo.down{top:-50px;animation:emoDown linear forwards}
+.fx-emo.up{bottom:-50px;animation:emoUp ease-out forwards}
+@keyframes emoDown{to{transform:translate(var(--dx),115vh) rotate(var(--rot))}}
+@keyframes emoUp{to{transform:translate(var(--dx),-115vh) scale(1.3);opacity:.2}}
+.a-sway{animation:aSway 1.6s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes aSway{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(14deg)}}
+.a-scuttle{animation:aScuttle 1.4s ease-in-out infinite}
+@keyframes aScuttle{0%,100%{transform:translateX(-70px)}25%{transform:translateX(0) scaleY(.85)}50%{transform:translateX(70px)}75%{transform:translateX(0) scaleY(.85)}}
+.a-slalom{animation:aSlalom 1.8s ease-in-out infinite}
+@keyframes aSlalom{0%{transform:translate(-90px,-30px) rotate(-20deg)}25%{transform:translate(0,0) rotate(0)}50%{transform:translate(90px,-30px) rotate(20deg)}75%{transform:translate(0,0) rotate(0)}100%{transform:translate(-90px,-30px) rotate(-20deg)}}
+.a-flipjump{animation:aFlip 1.6s cubic-bezier(.3,.7,.4,1) infinite}
+@keyframes aFlip{0%,15%{transform:translateY(0) rotate(0)}55%{transform:translateY(-120px) rotate(200deg)}85%,100%{transform:translateY(0) rotate(360deg)}}
+.a-roar{animation:aRoar 1.2s ease-in-out infinite}
+@keyframes aRoar{0%,100%{transform:scale(1)}40%{transform:scale(1.35) rotate(-4deg)}50%{transform:scale(1.35) rotate(4deg)}60%{transform:scale(1.35) rotate(-4deg)}}
+.a-wobble{animation:aWobble 1.3s ease-in-out infinite}
+@keyframes aWobble{0%,100%{transform:rotate(0) scale(1)}25%{transform:rotate(-10deg) scale(1.1,.95)}75%{transform:rotate(10deg) scale(1.1,.95)}}
+.a-pounce{animation:aPounce 1.5s ease-in-out infinite}
+@keyframes aPounce{0%,100%{transform:translate(-60px,0) scale(1.1,.85)}45%{transform:translate(0,-110px) scale(.95,1.1) rotate(10deg)}80%{transform:translate(60px,0) scale(1.15,.85)}}
+.a-hop{animation:aHop .7s ease-in-out infinite}
+@keyframes aHop{0%,100%{transform:translateY(0) scale(1.1,.9)}50%{transform:translateY(-90px) scale(.95,1.05)}}
+.a-roll{animation:aRoll 2.4s linear infinite}
+@keyframes aRoll{0%{transform:translateX(-80px) rotate(-360deg)}50%{transform:translateX(80px) rotate(0)}100%{transform:translateX(-80px) rotate(-360deg)}}
+.a-swing{animation:aSwing 1.6s ease-in-out infinite;transform-origin:50% -60%}
+@keyframes aSwing{0%,100%{transform:rotate(-30deg)}50%{transform:rotate(30deg)}}
+.a-fly{animation:aFly 3s ease-in-out infinite}
+@keyframes aFly{0%,100%{transform:translate(-100px,10px) rotate(-8deg)}25%{transform:translate(0,-70px) rotate(0)}50%{transform:translate(100px,10px) rotate(8deg) scaleX(-1)}75%{transform:translate(0,-50px) scaleX(-1)}}
+.a-stomp{animation:aStomp 1s ease-in infinite;transform-origin:50% 100%}
+@keyframes aStomp{0%,100%{transform:translateY(0) scale(1.1,.9)}40%{transform:translateY(-50px) scale(.95,1.05)}55%{transform:translateY(0) scale(1.2,.8)}}
+.shakeall{animation:shakeAll .25s linear 3}
+@keyframes shakeAll{0%,100%{transform:translate(0)}25%{transform:translate(-6px,3px)}75%{transform:translate(6px,-3px)}}
+.a-waddle{animation:aWaddle .6s ease-in-out infinite}
+@keyframes aWaddle{0%,100%{transform:rotate(-12deg) translateX(-6px)}50%{transform:rotate(12deg) translateX(6px)}}
+.a-launch{animation:aLaunch 2.2s ease-in infinite}
+@keyframes aLaunch{0%{transform:translateY(60px) rotate(-45deg)}15%{transform:translate(-3px,60px) rotate(-45deg)}20%{transform:translate(3px,60px) rotate(-45deg)}60%{transform:translateY(-70vh) rotate(-45deg);opacity:1}61%{opacity:0}62%{transform:translateY(70vh) rotate(-45deg);opacity:0}63%{opacity:1}100%{transform:translateY(60px) rotate(-45deg)}}
+.a-drive{animation:aDrive 2.6s ease-in-out infinite}
+@keyframes aDrive{0%{transform:translateX(-60vw) scaleX(-1)}45%{transform:translateX(0) scaleX(-1) translateY(-4px)}50%{transform:translateX(0) scaleX(-1)}100%{transform:translateX(60vw) scaleX(-1)}}
+.a-nod{animation:aNod 2s ease-in-out infinite;transform-origin:30% 100%}
+@keyframes aNod{0%,100%{transform:rotate(0)}50%{transform:rotate(-12deg) translateY(-8px)}}
+.a-wiggle{animation:aWiggle .9s ease-in-out infinite}
+@keyframes aWiggle{0%,100%{transform:scale(1) rotate(0)}25%{transform:scale(1.15,.9) rotate(-8deg)}50%{transform:scale(.9,1.15)}75%{transform:scale(1.15,.9) rotate(8deg)}}
 .shake{animation:shake .4s}
 @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
 select.gbtn{appearance:none;-webkit-appearance:none;max-width:260px;text-overflow:ellipsis}
@@ -705,12 +749,57 @@ picker.classList.remove('show');
 /* ---------- firande ---------- */
 const party=document.getElementById('party');
 let fireworksOn=false;
+/* ---------- egna firanden per gubbe: rörelse + det som regnar ---------- */
+const CHEER={
+'🪸':{a:'sway',e:['🫧','🐠','🫧'],dir:'up'},
+'🦀':{a:'scuttle',e:['🫧','🐚','🌊'],dir:'up'},
+'⛷️':{a:'slalom',e:['❄️','❄️','⛄'],dir:'down'},
+'🏂':{a:'flipjump',e:['❄️','❄️','⭐'],dir:'down'},
+'🦁':{a:'roar',e:['👑','⭐','✨'],dir:'down'},
+'🐻':{a:'wobble',e:['🍯','❤️','🍯'],dir:'down'},
+'🐯':{a:'pounce',e:['🧡','⭐','🐾'],dir:'down'},
+'🐶':{a:'hop',e:['🦴','❤️','🦴'],dir:'down'},
+'🐱':{a:'wiggle',e:['🧶','🐟','💕'],dir:'down'},
+'🐰':{a:'hop',e:['🥕','🥕','🌸'],dir:'down'},
+'🦊':{a:'pounce',e:['🍂','🍁','🍂'],dir:'down'},
+'🐼':{a:'roll',e:['🎋','🎋','💚'],dir:'down'},
+'🐸':{a:'hop',e:['🪷','💚','🪰'],dir:'down'},
+'🐵':{a:'swing',e:['🍌','🍌','🌴'],dir:'down'},
+'🦄':{a:'fly',e:['🌈','✨','💖'],dir:'down'},
+'🐲':{a:'fly',e:['🔥','🔥','✨'],dir:'up'},
+'🦖':{a:'stomp',e:['🌿','🌋','🦴'],dir:'down',shake:true},
+'🐧':{a:'waddle',e:['❄️','🐟','❄️'],dir:'down'},
+'🐨':{a:'swing',e:['🌿','🍃','🌿'],dir:'down'},
+'🚀':{a:'launch',e:['⭐','🌙','🪐'],dir:'down'},
+'🚗':{a:'drive',e:['💨','⭐','🏁'],dir:'down'},
+'🚒':{a:'drive',e:['💧','💧','🚨'],dir:'down'},
+'🦕':{a:'nod',e:['🌿','🍃','🌳'],dir:'down'},
+'🐙':{a:'wiggle',e:['🫧','🫧','🐠'],dir:'up'}
+};
+let cheerTimer=null;
+function cheerFor(em){return CHEER[em]||{a:'hop',e:['⭐','✨','🎉'],dir:'down'};}
+function showCheer(list){
+const big=document.getElementById('partyBig');
+big.innerHTML=list.map((em,i)=>`<span class="pa a-${cheerFor(em).a}" style="animation-delay:${i*.25}s">${em}</span>`).join('');
+const all=[].concat(...list.map(em=>cheerFor(em).e.map(x=>[x,cheerFor(em).dir])));
+if(list.some(em=>cheerFor(em).shake)){const c=document.querySelector('.party .card');c.classList.remove('shakeall');void c.offsetWidth;c.classList.add('shakeall');}
+clearInterval(cheerTimer); let n=0;
+cheerTimer=setInterval(()=>{
+if(!party.classList.contains('show')||n++>36){clearInterval(cheerTimer);return;}
+const [ch,dir]=all[Math.floor(Math.random()*all.length)];
+const el=document.createElement('span'); el.className='fx-emo '+dir; el.textContent=ch;
+el.style.left=(Math.random()*92+2)+'%'; el.style.fontSize=(24+Math.random()*24)+'px';
+el.style.setProperty('--dx',(Math.random()*120-60)+'px'); el.style.setProperty('--rot',(Math.random()*720-360)+'deg');
+el.style.animationDuration=(3+Math.random()*2.5)+'s';
+document.body.appendChild(el); setTimeout(()=>el.remove(),6000);
+},180);
+}
 function celebrate(pid){
 const p=PLAYERS.find(x=>x.id===pid);
 const both=PLAYERS.every(x=>count(x.id)===tasksFor(x.id).length);
 const ev=MODE()==='kvall';
 const other=PLAYERS.find(x=>x.id!==pid).id;
-document.getElementById('partyBig').textContent=both?state.animal[pid]+state.animal[other]:state.animal[pid];
+showCheer(both?[state.animal[pid],state.animal[other]]:[state.animal[pid]]);
 document.getElementById('partyTitle').textContent=both?(ev?'Båda är klara för natten!':'Båda är klara!'):(ev?'Sov gott '+p.name+'!':'Bra jobbat '+p.name+'!');
 const dest=dayText().dest||'för förskolan';
 document.getElementById('partyText').textContent=ev?(both?'Harald och Klas är redo för sängen!':'Du är redo för sängen!'):(both?'Harald och Klas är redo '+dest+'!':'Du är redo '+dest+'!');
@@ -720,7 +809,7 @@ sndFanfare(); say(ev?(both?'Hurra! Harald och Klas är klara för natten. Sov go
 fireworksOn=true; confetti(160);
 let k=0; const iv=setInterval(()=>{ if(!fireworksOn||k++>(both?22:12)){clearInterval(iv);return;} launch(); },380);
 }
-document.getElementById('partyClose').addEventListener('click',()=>{party.classList.remove('show');fireworksOn=false;tone(784,0,.15,'triangle',.25);});
+document.getElementById('partyClose').addEventListener('click',()=>{party.classList.remove('show');fireworksOn=false;clearInterval(cheerTimer);document.querySelectorAll('.fx-emo').forEach(e=>e.remove());tone(784,0,.15,'triangle',.25);});
 /* ---------- partiklar ---------- */
 const cv=document.getElementById('fx'), cx=cv.getContext('2d');
 let W,H,DPR; function size(){DPR=Math.min(2,window.devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;cx.setTransform(DPR,0,0,DPR,0,0);}
