@@ -25,21 +25,33 @@ body{
 background:linear-gradient(180deg,var(--sky1) 0%,var(--sky2) 60%,#e8fbff 100%);
 min-height:100vh;
 }
-/* bakgrundsdekor */
-.sun{position:fixed;top:-60px;right:-60px;width:220px;height:220px;border-radius:50%;
-background:radial-gradient(circle,#fff6a8 0%,#ffd84a 55%,#ffb703 100%);
-box-shadow:0 0 80px 30px rgba(255,216,74,.55);animation:spin 40s linear infinite;z-index:0}
-.sun::before{content:"";position:absolute;inset:-40px;border-radius:50%;
-background:repeating-conic-gradient(rgba(255,220,90,.45) 0 10deg,transparent 10deg 30deg);z-index:-1}
+/* bakgrund */
+.sun{position:fixed;top:-46px;right:-46px;font-size:230px;line-height:0;z-index:0;animation:spin 60s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
-.cloud{position:fixed;background:#fff;border-radius:100px;opacity:.85;z-index:0;filter:drop-shadow(0 6px 0 rgba(0,0,0,.04))}
-.cloud::before,.cloud::after{content:"";position:absolute;background:#fff;border-radius:50%}
-.c1{width:160px;height:50px;top:70px;left:-200px;animation:drift 55s linear infinite}
-.c1::before{width:70px;height:70px;top:-35px;left:25px}.c1::after{width:55px;height:55px;top:-22px;left:80px}
-.c2{width:120px;height:40px;top:180px;left:-200px;animation:drift 75s linear infinite;animation-delay:-30s}
-.c2::before{width:55px;height:55px;top:-28px;left:18px}.c2::after{width:42px;height:42px;top:-18px;left:60px}
-@keyframes drift{to{transform:translateX(calc(100vw + 400px))}}
-.hills{position:fixed;left:0;right:0;bottom:0;height:120px;z-index:0;pointer-events:none}
+.cl{position:fixed;left:-220px;z-index:0;line-height:0;opacity:.95;animation:drift 80s linear infinite}
+@keyframes drift{to{transform:translateX(calc(100vw + 440px))}}
+.land{position:fixed;left:0;right:0;bottom:0;height:170px;z-index:0;pointer-events:none}
+.land>svg{width:100%;height:100%;display:block}
+.land .gu{position:absolute;bottom:10px;font-size:86px;line-height:0}
+.land .ak{position:absolute;bottom:46px;font-size:70px;line-height:0;animation:ski 18s linear infinite}
+@keyframes ski{0%{left:-90px;transform:translateY(-34px)}50%{transform:translateY(12px)}100%{left:105vw;transform:translateY(-20px)}}
+.fl{position:absolute;top:-40px;line-height:0;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(var(--dx),112vh) rotate(360deg)}}
+.fl.sn i{display:block;width:1em;height:1em;border-radius:50%;background:#fff;box-shadow:0 0 0 1.5px rgba(90,140,200,.28)}
+.fl.rn{animation-name:regna}
+.fl.rn i{display:block;width:3px;height:1em;border-radius:3px;background:rgba(58,140,220,.6)}
+body.night .fl.rn i{background:rgba(170,200,255,.55)}
+@keyframes regna{to{transform:translate(-40px,115vh)}}
+/* tecknade bilder */
+.art{width:1em;height:1em;display:inline-block;vertical-align:-.14em;overflow:visible}
+.mjuk>*,.mjuk>g>*{stroke:none}.mjuk>g[stroke="#ffb703"]>*{stroke:#ffb703}
+.eo,.eh,.ec{display:none}
+.art .eo{display:block}
+.gubbe{display:inline-block;font-size:.84em;line-height:1.15;transition:rotate .6s,opacity .6s}
+.gubbe.m2{rotate:7deg}.gubbe.m3{rotate:14deg;opacity:.85}
+svg .gubbe{font-size:40px;rotate:none}
+.flame{animation:flame .35s ease-in-out infinite alternate;transform-origin:50px 78px}
+@keyframes flame{to{transform:scaleY(1.18)}}
 header{position:relative;z-index:2;text-align:center;padding:18px 16px 6px}
 h1{margin:0;font-size:clamp(28px,5vw,48px);font-weight:700;color:#fff;
 text-shadow:0 3px 0 #3a86c8,0 6px 14px rgba(0,0,0,.15);letter-spacing:.5px}
@@ -65,10 +77,9 @@ main{padding:12px 12px 20px}
 .wicon{font-size:48px}.wtemp{font-size:36px}
 .wt{min-width:56px;padding:4px 6px}
 .task{min-height:80px}
-.task .icon{font-size:46px;width:58px}
+.task .icon{font-size:58px;width:62px}
 .task .check{width:56px;height:56px;flex-basis:56px;font-size:38px}
 .grown{position:static;flex-direction:row;justify-content:center;margin:0 0 18px;opacity:.85}
-.hills{height:70px}
 }
 .player{border-radius:32px;padding:16px 16px 18px;position:relative;
 background:var(--bg);box-shadow:0 10px 0 var(--shadow),0 18px 30px rgba(0,0,0,.12);
@@ -78,30 +89,40 @@ border:5px solid #fff;transition:transform .3s}
 .p-harald{--bg:linear-gradient(160deg,#5ec8ff,#3a7bff);--shadow:#2a58c4;--accent:#ffe066;--tile:#eaf6ff;--tileShadow:#a9cdf2}
 .p-klas{--bg:linear-gradient(160deg,#7be07b,#1fb57a);--shadow:#148a5b;--accent:#ffb3e6;--tile:#ecfff1;--tileShadow:#a8e3bd}
 .phead{display:flex;align-items:center;gap:14px}
+body.mulet .sun,body.night .sun{display:none}
 .avatar{width:86px;height:86px;flex:0 0 86px;border-radius:50%;background:#fff;display:grid;place-items:center;
-font-size:54px;box-shadow:inset 0 -6px 0 rgba(0,0,0,.08),0 5px 0 rgba(0,0,0,.15);cursor:pointer;
+font-size:68px;line-height:0;box-shadow:inset 0 -6px 0 rgba(0,0,0,.08),0 5px 0 rgba(0,0,0,.15);cursor:pointer;
 transition:transform .2s}
 .avatar:active{transform:scale(.9)}
 .pname{font-size:clamp(30px,4vw,42px);font-weight:700;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.18);line-height:1}
 .stars-total{margin-top:6px;display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.25);
 color:#fff;font-weight:700;padding:4px 12px;border-radius:99px;font-size:18px}
-/* vägen till förskolan */
-.road{position:relative;height:64px;margin:14px 4px 12px;border-radius:40px;background:rgba(255,255,255,.28)}
-.road .lane{position:absolute;left:24px;right:58px;top:50%;height:10px;transform:translateY(-50%);border-radius:10px;
-background:repeating-linear-gradient(90deg,rgba(255,255,255,.9) 0 18px,transparent 18px 32px)}
-.road .fill{position:absolute;left:6px;top:6px;bottom:6px;border-radius:40px;width:0;
-background:linear-gradient(90deg,#ffe066,#ffb703);transition:width .7s cubic-bezier(.3,1.4,.5,1);box-shadow:0 0 18px rgba(255,210,60,.8)}
-.road .runner{position:absolute;top:50%;left:6px;font-size:40px;transform:translate(0,-55%);
-transition:left .7s cubic-bezier(.3,1.4,.5,1);filter:drop-shadow(0 3px 0 rgba(0,0,0,.2));z-index:2}
-.road .goal{position:absolute;right:6px;top:50%;transform:translateY(-50%);font-size:40px;z-index:1}
-.road .dot{position:absolute;top:50%;width:14px;height:14px;border-radius:50%;background:#fff;transform:translate(-50%,-50%);opacity:.7;transition:.3s}
-.road .dot.on{background:#ffd23f;opacity:1;box-shadow:0 0 10px #ffd23f}
+/* vägen: en liten värld */
+.road{margin:14px 0 14px;border-radius:22px;overflow:hidden;border:4px solid #fff;box-shadow:0 5px 0 rgba(0,0,0,.14);line-height:0}
+.world{width:100%;height:auto;display:block}
+.wstop{opacity:.32}.wstop.on{opacity:1}
+.wl{transition:fill .8s}.wl.off{fill:#3a3566}
+.wcl{animation:wcl 9s ease-in-out infinite alternate}
+@keyframes wcl{to{transform:translateX(34px)}}
+.wr{animation:wr .9s linear infinite}@keyframes wr{to{transform:translate(-26px,155px)}}
+.ws{animation:ws 5s linear infinite}@keyframes ws{to{transform:translate(14px,150px)}}
+.tw{animation:twinkle 2.5s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.avatar .gubbe{animation:andas 3.2s ease-in-out infinite;transform-origin:50% 90%}
+@keyframes andas{50%{transform:scale(1.03,.97)}}
+.avatar{position:relative}
+.avatar .zzz{display:none;position:absolute;right:-6px;top:-8px;font-size:26px;font-weight:700;color:#fff;text-shadow:0 2px 0 var(--ink);animation:zzz 2.6s ease-in-out infinite}
+.avatar.sover .zzz{display:block}
+@keyframes zzz{0%{transform:translate(0,8px) scale(.6);opacity:0}40%{opacity:1}100%{transform:translate(12px,-16px) scale(1.15);opacity:0}}
+.gubbe.skutt{animation:skutt .7s ease-out}
+.hopp.skutt{animation:skutts .9s ease-out}
+@keyframes skutt{0%,100%{transform:none}18%{transform:scale(1.14,.84)}45%{transform:translateY(-34%) scale(.93,1.1)}75%{transform:scale(1.1,.9)}}
+@keyframes skutts{0%,100%{transform:none}18%,68%{transform:translateY(-15px)}42%,88%{transform:translateY(0)}}
 .tasks{display:grid;gap:12px}
 .task{position:relative;display:flex;align-items:center;gap:16px;min-height:92px;padding:10px 16px;border-radius:24px;
 background:var(--tile);box-shadow:0 7px 0 var(--tileShadow);cursor:pointer;border:none;width:100%;
 font-family:inherit;color:var(--ink);text-align:left;transition:transform .12s,box-shadow .12s,background .3s}
 .task:active{transform:translateY(5px);box-shadow:0 2px 0 var(--tileShadow)}
-.task .icon{font-size:54px;width:70px;text-align:center;transition:transform .3s;line-height:1}
+.task .icon{font-size:66px;width:74px;text-align:center;transition:transform .3s;line-height:1}
 .task .label{font-size:clamp(22px,2.6vw,28px);font-weight:600;flex:1;line-height:1.1}
 .task .check{width:64px;height:64px;flex:0 0 64px;border-radius:50%;border:5px dashed #c4cbe0;display:grid;place-items:center;
 font-size:44px;background:#fff;transition:all .3s}
@@ -117,7 +138,7 @@ text-shadow:0 3px 0 rgba(0,0,0,.2)}
 .player.done .finish{display:block;animation:pop .6s cubic-bezier(.3,1.8,.5,1)}
 /* väder */
 .weather{position:relative;z-index:2;max-width:1200px;margin:6px auto 0;padding:0 18px}
-.wcard{display:flex;align-items:center;gap:18px;flex-wrap:wrap;background:rgba(255,255,255,.88);border-radius:28px;
+.wcard{display:flex;align-items:center;gap:18px;flex-wrap:wrap;background:rgba(255,255,255,.95);border-radius:28px;
 padding:12px 20px;border:5px solid #fff;box-shadow:0 8px 0 rgba(58,134,200,.35),0 14px 24px rgba(0,0,0,.08);cursor:pointer}
 .wnow{display:flex;align-items:center;gap:10px}
 .wicon{font-size:64px;line-height:1;animation:float 3s ease-in-out infinite}
@@ -133,13 +154,11 @@ padding:12px 20px;border:5px solid #fff;box-shadow:0 8px 0 rgba(58,134,200,.35),
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{display:flex;align-items:center;gap:6px;background:#fff4c7;border-radius:99px;padding:5px 12px 5px 6px;font-weight:600;font-size:16px;box-shadow:0 3px 0 #f0d47a}
 .chip .ci{font-size:28px;line-height:1;width:32px;height:32px;display:grid;place-items:center}
-.chip svg{width:30px;height:30px}
 .wtip{font-size:14px;color:#55608a;margin-top:6px}
 .wsrc{font-size:12px;color:#7a84a8;margin-top:4px}
-.task .wear{display:flex;gap:2px;flex-wrap:wrap;margin-top:4px;font-size:24px;line-height:1}
-.task .wear svg{width:26px;height:26px}
+.task .wear{display:flex;gap:2px;flex-wrap:wrap;margin-top:4px;font-size:30px;line-height:1}
+body.night .task:not(.done) .icon{filter:none}
 .task .lblwrap{flex:1;display:flex;flex-direction:column}
-.task .icon svg{width:56px;height:56px;display:block;margin:0 auto}
 /* föräldraknappar */
 .grown{position:relative;z-index:5;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 auto 24px;max-width:900px;padding:0 12px;opacity:.85}
 .gbtn{font-family:inherit;font-weight:600;font-size:13px;border:none;border-radius:99px;padding:7px 12px;
@@ -166,10 +185,10 @@ background:#ffe066;color:#2b2350;box-shadow:0 7px 0 #d9a400;cursor:pointer}
 /* djurväljare */
 .picker{position:fixed;inset:0;z-index:45;display:none;place-items:center;background:rgba(20,10,60,.5)}
 .picker.show{display:grid}
-.picker .box{background:#fff;border-radius:28px;padding:20px;max-width:520px;width:92%;text-align:center;animation:zoom .4s cubic-bezier(.3,1.6,.5,1)}
+.picker .box{max-height:92vh;overflow:auto;background:#fff;border-radius:28px;padding:20px;max-width:520px;width:92%;text-align:center;animation:zoom .4s cubic-bezier(.3,1.6,.5,1)}
 .picker h3{margin:0 0 12px;font-size:26px}
-.picker .grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
-.picker .grid button{font-size:44px;border:none;background:#f1f4ff;border-radius:18px;padding:8px 0;cursor:pointer}
+.picker .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.picker .grid button{font-size:62px;line-height:0;border:none;background:#f1f4ff;border-radius:18px;padding:8px 0;cursor:pointer}
 .picker .grid button:active{transform:scale(.9)}
 /* telefon: sist så att det vinner över reglerna ovan */
 @media (max-width:720px){
@@ -184,7 +203,7 @@ h1{font-size:26px;white-space:nowrap}
 .wt{min-width:0;flex:1;padding:4px 4px;border-radius:12px}.wt b{font-size:10px}.wt .e{font-size:20px}.wt .d{font-size:14px}
 .wclothes{min-width:0}
 .wclothes .h{font-size:16px}
-.chip{font-size:14px;padding:3px 10px 3px 4px}.chip .ci{width:26px;height:26px;font-size:22px}.chip svg{width:24px;height:24px}
+.chip{font-size:14px;padding:3px 10px 3px 4px}.chip .ci{width:26px;height:26px;font-size:22px}
 .wtip{font-size:13px}.wsrc{font-size:11px}
 }
 /* kväll */
@@ -192,21 +211,19 @@ h1{font-size:26px;white-space:nowrap}
 .modesw button{font-family:inherit;font-weight:700;font-size:15px;border:none;border-radius:99px;padding:6px 14px;background:transparent;color:#24527a;cursor:pointer}
 .modesw button.active{background:#fff;color:#2b2350;box-shadow:0 3px 0 rgba(0,0,0,.12)}
 .moon{display:none;position:fixed;top:24px;right:30px;width:110px;height:110px;border-radius:50%;z-index:0;
-background:radial-gradient(circle at 35% 35%,#fffbe6,#ffe9a8 60%,#f3d27a);box-shadow:0 0 60px 18px rgba(255,240,180,.35)}
+background:radial-gradient(circle at 35% 35%,#fffbe6,#ffe9a8 60%,#f3d27a);box-shadow:0 0 0 4px var(--ink),0 0 60px 18px rgba(255,240,180,.35)}
 .moon::after{content:"";position:absolute;width:22px;height:22px;border-radius:50%;background:rgba(220,190,110,.45);top:58px;left:30px;box-shadow:34px -22px 0 -4px rgba(220,190,110,.4),40px 18px 0 -7px rgba(220,190,110,.35)}
 .nightsky{display:none;position:fixed;inset:0;z-index:0;pointer-events:none}
 .nightsky i{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;animation:twinkle 2.5s ease-in-out infinite}
 @keyframes twinkle{0%,100%{opacity:.25;transform:scale(.8)}50%{opacity:1;transform:scale(1.3)}}
 body.night{background:linear-gradient(180deg,#0b1340 0%,#26286e 55%,#4b3b8f 100%)}
-body.night .sun,body.night .cloud{display:none}
+body.night.mulet .nightsky,body.night.mulet .moon{opacity:.25}
 body.night .moon,body.night .nightsky{display:block}
 body.night h1{text-shadow:0 3px 0 #6b4fd6,0 6px 14px rgba(0,0,0,.3)}
 body.night .sub{color:#d9dcff}
 body.night .modesw{background:rgba(255,255,255,.15)}
 body.night .modesw button{color:#d9dcff}
 body.night .modesw button.active{color:#2b2350}
-body.night .hills path:first-child{fill:#3b5e7a}
-body.night .hills path:last-child{fill:#2c4a63}
 body.night .p-harald{--bg:linear-gradient(160deg,#4a6cf0,#2b3fae);--shadow:#1f2c80}
 body.night .p-klas{--bg:linear-gradient(160deg,#25a58a,#147060);--shadow:#0d4d42}
 body.night .tab.t-harald{background:linear-gradient(160deg,#4a6cf0,#2b3fae)}
@@ -214,19 +231,7 @@ body.night .tab.t-klas{background:linear-gradient(160deg,#25a58a,#147060)}
 body.night .gbtn{background:rgba(255,255,255,.75)}
 body.night .gbtn.on{background:#c9f2d6}
 .gbtn.hide{display:none}
-/* vintertema (specialdagar) */
-.snowlayer{display:none;position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden}
-body.winter .snowlayer{display:block}
-.snowlayer .flake{position:absolute;top:-30px;color:#fff;text-shadow:0 0 4px rgba(120,160,220,.6);animation:fall linear infinite}
-@keyframes fall{to{transform:translate(var(--dx),110vh) rotate(360deg)}}
-.snowlayer .snowman{position:absolute;bottom:18px;font-size:46px;filter:drop-shadow(0 3px 2px rgba(0,0,0,.2))}
-.snowlayer .skier{position:absolute;bottom:40px;font-size:40px;animation:ski 18s linear infinite;filter:drop-shadow(0 3px 2px rgba(0,0,0,.2))}
-@keyframes ski{0%{left:-60px;transform:translateY(-30px)}50%{transform:translateY(10px)}100%{left:105vw;transform:translateY(-20px)}}
-body.winter .hills path:first-child{fill:#eaf4ff}
-body.winter .hills path:last-child{fill:#ffffff}
-body.night.winter .hills path:first-child{fill:#b9c8e8}
-body.night.winter .hills path:last-child{fill:#d6e1f5}
-@media (max-width:720px){.snowlayer .snowman{font-size:34px;bottom:8px}.snowlayer .skier{font-size:30px;bottom:24px}}
+.snowlayer{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden}
 .adult{position:fixed;inset:0;z-index:46;display:none;place-items:center;background:rgba(20,10,60,.55);padding:16px}
 .adult.show{display:grid}
 .adult .abox{background:#fff;border-radius:26px;padding:20px 18px;max-width:560px;width:100%;text-align:center;color:#2b2350;animation:zoom .35s cubic-bezier(.3,1.6,.5,1);max-height:90vh;overflow:auto}
@@ -294,20 +299,19 @@ body.night.winter .hills path:last-child{fill:#d6e1f5}
 select.gbtn{appearance:none;-webkit-appearance:none;max-width:260px;text-overflow:ellipsis}
 body.night .wcard{background:#f2f4ff}
 @media (max-width:720px){.moon{width:64px;height:64px;top:8px;right:-10px}.moon::after{width:12px;height:12px;top:34px;left:16px}}
+@media (max-width:720px){.sun{font-size:120px;top:-36px;right:-40px}.land{height:120px}.land .gu{font-size:60px}.land .ak{font-size:50px;bottom:34px}.wt .e{font-size:28px}.wicon{font-size:52px}.chip .ci{font-size:26px}}
+@media (prefers-reduced-motion:reduce){.fl,.cl,.sun,.wr,.ws,.wcl,.land .ak{animation-play-state:paused}}
 </style>
 </head>
 <body>
-<div class="sun"></div>
+<div class="sun" id="sun"></div>
 <div class="moon"></div>
 <div class="nightsky" id="nightsky"></div>
 <div class="snowlayer" id="winter"></div>
-<div class="cloud c1"></div><div class="cloud c2"></div>
-<svg class="hills" viewBox="0 0 1200 120" preserveAspectRatio="none">
-<path d="M0 70 Q150 10 300 60 T600 55 T900 50 T1200 60 V120 H0Z" fill="#9be38b"/>
-<path d="M0 95 Q200 50 420 90 T820 85 T1200 80 V120 H0Z" fill="#6fd06a"/>
-</svg>
+<div id="clouds"></div>
+<div class="land" id="land"></div>
 <header>
-<h1 id="title">☀️ Morgonuppdraget ☀️</h1>
+<h1 id="title">Morgonuppdraget</h1>
 <div class="sub" id="today"></div>
 </header>
 <section class="weather" id="weather"></section>
@@ -339,41 +343,149 @@ body.night .wcard{background:#f2f4ff}
 </div></div>
 <div class="party" id="party">
 <div class="card">
-<div class="big" id="partyBig">🏆</div>
+<div class="big" id="partyBig"></div>
 <h2 id="partyTitle">Bra jobbat!</h2>
 <p id="partyText">Du är redo för förskolan!</p>
 <div class="starsrow" id="partyStars"></div>
-<button id="partyClose">Jippie! 🎉</button>
+<button id="partyClose">Jippie!</button>
 </div>
 </div>
 <div class="picker" id="picker">
 <div class="box">
-<h3 id="pickerTitle">Välj ditt djur!</h3>
+<h3 id="pickerTitle">Välj din gubbe!</h3>
 <div class="grid" id="pickerGrid"></div>
 </div>
 </div>
 <canvas id="fx"></canvas>
 <script>
+/* ---------- egna tecknade bilder: samma bläckkontur och färger överallt ---------- */
+const K='#2b2350';
+const _c=(x,y,r,f,a='')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${a}/>`;
+const _e=(x,y,a,b,f,x2='')=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${f}" ${x2}/>`;
+const _r=(x,y,w,h,q,f,a='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${q}" fill="${f}" ${a}/>`;
+const _p=(d,f='none',a='')=>`<path d="${d}" fill="${f}" ${a}/>`;
+const NS='stroke="none"';
+const _u=(s,w=7)=>`<g stroke-width="${w}">${s}</g><g stroke="none">${s}</g>`; // flera former, en gemensam kontur
+const _t=(d,col,w,k=7)=>`<path d="${d}" fill="none" stroke-width="${w+k}"/><path d="${d}" fill="none" stroke="${col}" stroke-width="${w}"/>`;
+const svgA=(s,cls='')=>`<svg class="art ${cls}" viewBox="0 0 100 100" aria-hidden="true"><g stroke="${K}" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">${s}</g></svg>`;
+/* ögon med tre lägen: öppna, halvt slutna, slutna (styrs av klasserna m0–m3) */
+function eyes(x1,x2,y,o={}){
+const r=o.r||4.8, col=o.white?'#fff':K, xs=[x1,x2];
+const w=o.white?xs.map(x=>_c(x,y,r+2.6,'#fff',NS)).join(''):'';
+return `<g class="eo" style="transform-origin:${(x1+x2)/2}px ${y}px">${w}${xs.map(x=>_c(x,y,r,K,NS)+_c(x+r*.35,y-r*.4,r*.36,'#fff',NS)).join('')}</g>`+
+`<g class="eh">${xs.map(x=>_p(`M${x-r} ${y}a${r} ${r} 0 0 0 ${2*r} 0Z`,col,NS)+_p(`M${x-r-.6} ${y+.6}Q${x} ${y-3.4} ${x+r+.6} ${y+.6}`,'none',`stroke="${col}" stroke-width="2.2"`)).join('')}</g>`+
+`<g class="ec">${xs.map(x=>_p(`M${x-r} ${y}q${r} ${r*1.1} ${2*r} 0`,'none',`stroke="${col}" stroke-width="3"`)).join('')}</g>`;
+}
+const smile=(x,y,w=5)=>_p(`M${x-w} ${y}q${w} ${w*1.1} ${2*w} 0`,'none','stroke-width="3"');
+const cheeks=(x1,x2,y,f='#ff8fa3')=>_c(x1,y,4.5,f,NS+' opacity=".7"')+_c(x2,y,4.5,f,NS+' opacity=".7"');
+const nose=(x,y,f=K,s=1)=>_p(`M${x-5*s} ${y}q${5*s} ${-3*s} ${10*s} 0q${-1*s} ${5*s} ${-5*s} ${6*s}q${-4*s} ${-1*s} ${-5*s} ${-6*s}Z`,f,NS);
+const snout=(y=64,f='#fff3dc')=>_e(50,y,14,10,f,NS)+nose(50,y-5)+smile(45.5,y+3,4.5)+smile(54.5,y+3,4.5);
+const wheel=(x,y,r=10)=>_c(x,y,r,'#4a4470')+_c(x,y,r*.4,'#e8ebf7',NS);
+const CHAR_NAME={'🪸':'Korall','🦀':'Krabba','⛷️':'Skidåkare','🏂':'Snowboardåkare','🦁':'Lejon','🐻':'Björn','🐯':'Tiger','🐶':'Hund','🐱':'Katt','🐰':'Kanin','🦊':'Räv','🐼':'Panda','🐸':'Groda','🐵':'Apa','🦄':'Enhörning','🐲':'Drake','🦖':'T-rex','🐧':'Pingvin','🐨':'Koala','🚀':'Raket','🚗':'Bil','🚒':'Brandbil','🦕':'Långhals','🐙':'Bläckfisk'};
+const gubbe=(em,cls='m0')=>`<span class="gubbe ${cls}">${em}</span>`;
+/* på vägen går alla åt höger, så de som tittar åt vänster vänds */
+const VAND=['🚗','🚒','🦖','🦕'];
+const gubbeVag=em=>`<g transform="translate(0 -21)${VAND.includes(em)?' scale(-1 1)':''}"><text class="gubbe" text-anchor="middle" y="14" font-size="40">${em}</text></g>`;
+/* ---------- saker, kläder och väder ---------- */
+const jacka=(a,b,extra='')=>_u(_r(26,20,48,66,12,a)+`<g transform="rotate(14 20 48)">${_r(12,26,18,46,9,a)}</g><g transform="rotate(-14 80 48)">${_r(70,26,18,46,9,a)}</g>`)+_p('M36 20Q50 34 64 20Q62 10 50 10Q38 10 36 20Z',b)+_p('M50 30V85')+_p('M34 62H42M58 62H66','none')+extra;
+const troja=(a,b)=>_u(_r(27,24,46,60,8,a)+`<g transform="rotate(38 22 36)">${_r(8,26,28,20,6,a)}</g><g transform="rotate(-38 78 36)">${_r(64,26,28,20,6,a)}</g>`)+_p('M38 23Q50 38 62 23',b)+_r(27,54,46,9,0,b,NS);
+const byxor=(a,b)=>_p('M26 12H74L82 88H56L50 42L44 88H18Z',a)+_p('M26 12H74L75 22H25Z',b);
+const sko=(a,b)=>_p('M10 40Q22 46 34 34L62 56Q88 58 90 74H10Z',a)+_r(7,72,86,11,5,b)+_p('M38 44L46 36M47 51L55 43','none','stroke="#fff" stroke-width="4"');
+const stovel=(a,b,c)=>_p('M30 10H62V54Q90 56 90 80H30Z',a)+_r(27,78,66,10,4,b)+_r(27,8,38,13,5,c);
+const strumpa=(a,b,x=0)=>`<g transform="translate(${x} 0)">${_p('M36 10H60V50Q60 60 50 68L36 82Q24 92 15 81Q8 70 20 61L36 48Z',a)}${_p('M36 10H60V22H36Z',b)}${_p('M15 81Q8 70 20 61L33 76Q22 90 15 81Z',b)}</g>`;
+const mossa=(a,b,c)=>_c(50,17,11,c)+_p('M16 66Q16 24 50 24Q84 24 84 66Z',a)+_r(10,60,80,20,10,b)+_p('M27 64V76M40 64V76M53 64V76M66 64V76M78 64V76','none','stroke-width="2.5"');
+const moln=(f='#fff',y=0)=>_u(_c(34,54+y,17,f)+_c(56,44+y,22,f)+_c(74,58+y,14,f)+_r(20,54+y,68,18,9,f));
+const sol=(x,y,r)=>`<g stroke="#ffb703" stroke-width="6">${[...Array(8)].map((_,i)=>{const a=i*Math.PI/4;return _p(`M${(x+(r+8)*Math.cos(a)).toFixed(1)} ${(y+(r+8)*Math.sin(a)).toFixed(1)}L${(x+(r+15)*Math.cos(a)).toFixed(1)} ${(y+(r+15)*Math.sin(a)).toFixed(1)}`)}).join('')}</g>`+_c(x,y,r,'#ffd23f');
+const flinga=(x,y,r,w=4,col='#5bb8f5')=>_p([0,60,120].map(d=>{const a=d*Math.PI/180;return `M${(x-r*Math.cos(a)).toFixed(1)} ${(y-r*Math.sin(a)).toFixed(1)}L${(x+r*Math.cos(a)).toFixed(1)} ${(y+r*Math.sin(a)).toFixed(1)}`}).join(''),'none',`stroke="${col}" stroke-width="${w}"`);
+const dropp=(x,y,s,f='#3aa6ff',a=NS)=>_p(`M${x} ${y-s*1.3}Q${x+s*1.1} ${y} ${x+s*.9} ${y+s*.5}A${s*.95} ${s*.95} 0 0 1 ${x-s*.9} ${y+s*.5}Q${x-s*1.1} ${y} ${x} ${y-s*1.3}Z`,f,a);
+const hjarta=f=>_p('M50 86Q10 58 12 36Q14 16 32 16Q45 16 50 30Q55 16 68 16Q86 16 88 36Q90 58 50 86Z',f)+_p('M26 32Q28 26 35 26','none','stroke="#fff" stroke-width="5"');
+const blad=(f,k)=>_p('M14 86Q10 30 84 14Q92 78 30 80Z',f)+_p('M14 88Q34 56 68 32','none',`stroke="${k}" stroke-width="4"`);
+const fisk=(f,k)=>_p('M66 50L92 28V72Z',f)+_e(42,50,34,24,f)+_p('M48 29Q38 50 48 71','none',`stroke="${k}" stroke-width="7"`)+_c(24,45,4.5,K,NS);
+const PIC={
+toa:()=>_r(56,8,30,40,7,'#fff')+_r(65,16,12,6,3,'#8fe0ff','stroke-width="2.5"')+_p('M30 74L34 92H74L76 62Z','#e6ecfb')+_p('M10 48H86Q86 78 52 80Q18 78 10 48Z','#fff')+_e(44,48,36,9,'#8fe0ff'),
+frukost:()=>_t('M62 50L86 14','#d3d9ea',6,6)+_p('M8 48H92Q90 86 62 88H38Q10 86 8 48Z','#3a7bff')+_e(50,48,42,12,'#fff8e6')+_c(34,47,6,'#ff5a4d','stroke-width="2.5"')+_c(50,51,5,'#7a4fd6','stroke-width="2.5"')+_c(64,46,5,'#ffb703','stroke-width="2.5"')+_p('M22 66Q26 76 34 80','none','stroke="#a9c6ff" stroke-width="5"'),
+tander:()=>`<g transform="rotate(-38 50 50)">${_r(2,46,96,14,7,'#1fb57a')}${_r(64,28,30,19,4,'#fff')}${_p('M72 29V46M79 29V46M86 29V46','none','stroke="#8fd0f5" stroke-width="3"')}${_p('M64 28Q66 16 78 20Q82 8 92 18Q98 28 90 29H66Z','#ff8fc7')}</g>`,
+inhalator:()=>_r(38,6,30,46,8,'#ff8a3d')+_r(45,14,16,8,4,'#ffd23f',NS)+_p('M32 44H74V76Q74 90 60 90H22Q12 90 12 78Q12 66 22 66H32Z','#3a7bff')+_p('M12 72V84','none','stroke-width="6"')+_p('M42 56H64','none','stroke="#a9c6ff" stroke-width="5"'),
+klader:()=>`<g transform="translate(2 -4) scale(.74)">${troja('#ff5fa2','#ffd23f')}</g><g transform="translate(42 42) scale(.56)">${byxor('#3a7bff','#2a58c4')}</g>`,
+har:()=>`<g transform="rotate(-35 50 50)">${_t('M60 50H94','#ff5fa2',10,7)}${_r(6,34,58,26,13,'#ff5fa2')}${_p('M14 60V74M23 60V76M32 60V76M41 60V76M50 60V74','none','stroke-width="4"')}${_p('M18 43H40','none','stroke="#ffc2dc" stroke-width="5"')}</g>`,
+ute:()=>jacka('#ff5a4d','#ffd23f'),
+av:()=>_p('M22 44Q18 16 40 20L44 44Z','#ff5fa2')+_p('M44 44L50 12H66L68 44Z','#3a7bff')+_p('M66 44Q70 24 84 32L80 46Z','#1fb57a')+_p('M12 42H88L80 90H20Z','#e9b872')+_r(7,38,86,12,6,'#f7d7a0')+_p('M24 62H76M22 75H78M38 52L41 88M62 52L59 88','none','stroke="#b9823f" stroke-width="3.5"'),
+nasolja:()=>_p('M42 24L45 6H55L58 24Z','#8fe0ff')+_r(32,22,36,13,5,'#3a7bff')+_r(24,34,52,58,14,'#fff')+_r(24,52,52,22,0,'#ffd23f')+dropp(50,64,6,'#3aa6ff')+_c(28,10,3.5,'#5bb8f5',NS)+_c(72,10,3.5,'#5bb8f5',NS)+_c(18,20,2.8,'#5bb8f5',NS)+_c(82,20,2.8,'#5bb8f5',NS),
+naglar:()=>_t('M30 10L58 60M70 10L42 60','#d3d9ea',8,7)+_c(32,74,14,'none','stroke-width="14"')+_c(32,74,14,'none','stroke="#ff5a4d" stroke-width="7"')+_c(68,74,14,'none','stroke-width="14"')+_c(68,74,14,'none','stroke="#ff5a4d" stroke-width="7"')+_c(50,46,3.5,K,NS),
+kram:()=>_p('M50 22V10H28Q20 10 20 18','none','stroke-width="11"')+_p('M50 22V10H28Q21 10 20 17','none','stroke="#fff" stroke-width="4.5"')+_r(36,20,28,12,4,'#ff8fc7')+_r(22,32,56,60,14,'#aee8d8')+hjartaLiten(50,62)+_c(20,28,4,'#fff','stroke-width="2.5"'),
+bok:()=>_p('M50 26Q30 12 8 20V80Q30 72 50 86Q70 72 92 80V20Q70 12 50 26Z','#7a4fd6')+_p('M50 28Q32 16 14 23V72Q32 66 50 78Q68 66 86 72V23Q68 16 50 28Z','#fff8e6')+_p('M50 28V78')+_p('M22 36Q32 33 42 39M22 48Q32 45 42 51','none','stroke="#c9b9ee" stroke-width="4"')+stjarna(68,46,13),
+star:()=>stjarna(50,54,44)+_p('M34 46Q38 36 46 32','none','stroke="#fff3b0" stroke-width="6"'),
+overall:()=>_u(_r(30,16,40,44,12,'#3a7bff')+`<g transform="rotate(16 22 40)">${_r(14,22,17,38,8,'#3a7bff')}</g><g transform="rotate(-16 78 40)">${_r(69,22,17,38,8,'#3a7bff')}</g>`+_r(29,48,19,42,7,'#3a7bff')+_r(52,48,19,42,7,'#3a7bff'))+_p('M36 17Q50 30 64 17Q60 6 50 6Q40 6 36 17Z','#ffd23f')+_p('M50 26V54')+_p('M30 76H47M53 76H70','none','stroke="#ffd23f" stroke-width="5"'),
+regn:()=>_u(_r(29,22,42,42,10,'#ffd23f')+`<g transform="rotate(16 22 44)">${_r(13,28,18,36,8,'#ffd23f')}</g><g transform="rotate(-16 78 44)">${_r(69,28,18,36,8,'#ffd23f')}</g>`)+_p('M32 62H68V90H53L50 74L47 90H32Z','#ffb703')+_p('M32 26Q30 4 50 4Q70 4 68 26Q50 36 32 26Z','#ffd23f')+_e(50,20,11,9,'#fff3b0','stroke-width="2.5"')+_p('M50 34V60')+dropp(12,16,5)+dropp(88,14,5),
+jacket:()=>jacka('#ff5a4d','#ffd23f'), thinjacket:()=>jacka('#4ec3c9','#fff'), skijacket:()=>jacka('#ff8a3d','#38427a',_r(26,46,48,8,0,'#ffd23f',NS)),
+fleece:()=>jacka('#b48cff','#e6d9ff',[[34,44],[42,54],[60,48],[66,58],[36,76],[62,76]].map(q=>_p(`M${q[0]-3} ${q[1]}q3 -4 6 0`,'none','stroke="#e6d9ff" stroke-width="3"')).join('')),
+sweater:()=>troja('#1fb57a','#fff'), beanie:()=>mossa('#ff8a3d','#ffd23f','#ff5fa2'), thinbeanie:()=>_p('M16 70Q14 18 50 18Q86 18 84 70Z','#4ec3c9')+_r(12,62,76,18,8,'#a8ecea'),
+mittens:()=>`<g transform="rotate(-10 28 50)">${_u(_r(12,18,30,56,15,'#ff5a4d')+_r(36,40,13,22,6,'#ff5a4d'))}${_r(10,68,34,17,6,'#ffd23f')}</g><g transform="rotate(10 72 50)">${_u(_r(58,18,30,56,15,'#ff5a4d')+_r(51,40,13,22,6,'#ff5a4d'))}${_r(56,68,34,17,6,'#ffd23f')}</g>`,
+scarf:()=>_p('M54 44H76V90H54Z','#ff5a4d')+_p('M54 66H76M54 78H76','none','stroke="#fff" stroke-width="5"')+_p('M54 44H76V90H54Z')+_p('M12 34Q12 14 50 14Q88 14 88 34Q88 56 50 56Q12 56 12 34Z','#ff5a4d')+_e(50,29,24,9,'#b83232')+_p('M22 45L27 36M38 52L40 42M62 52L60 42','none','stroke="#fff" stroke-width="5"'),
+neck:()=>_p('M18 26Q18 14 50 14Q82 14 82 26L88 76Q86 88 50 88Q14 88 12 76Z','#7a4fd6')+_e(50,26,32,11,'#4b2f94')+_p('M16 52Q50 66 84 52M14 66Q50 80 86 66','none','stroke="#c9b0ff" stroke-width="5"'),
+winterboots:()=>stovel('#a5673f','#4a4470','#fff3dc')+_p('M38 34H54M38 46H54','none','stroke="#ffd23f" stroke-width="4"'), boots:()=>stovel('#1fb57a','#148a5b','#7be0a8'), bootsF:()=>stovel('#1fb57a','#148a5b','#fff'),
+shoes:()=>sko('#3a7bff','#fff'), sneakers:()=>sko('#ff5fa2','#fff'),
+skiboots:()=>stovel('#38427a','#ff8a3d','#8fd0f5')+[34,46,60].map((y,i)=>_r(40,y,[24,24,30][i],6,3,'#ffd23f','stroke-width="2.5"')).join(''),
+cap:()=>_p('M12 64Q12 24 48 24Q82 24 82 60Z','#ff5a4d')+_p('M44 60Q80 52 97 66Q90 76 66 72Q54 68 40 70Z','#b83232')+_c(48,23,5,'#ffd23f')+_p('M48 26Q42 42 44 62'),
+sun:()=>_p('M26 8H74L68 78H32Z','#ffb703')+_r(34,76,32,16,5,'#fff')+_c(50,38,10,'#fff3b0','stroke-width="2.5"')+_p('M50 20V24M50 52V56M32 38H36M64 38H68','none','stroke="#fff3b0" stroke-width="5"'),
+wool:()=>`<g transform="translate(-4 -2) scale(.7)">${troja('#8fb7e8','#dbe9fb')}</g><g transform="translate(42 36) scale(.62)">${byxor('#8fb7e8','#dbe9fb')}</g>`,
+baselayer:()=>`<g transform="translate(-4 -2) scale(.7)">${troja('#4a5aa8','#ffd23f')}</g><g transform="translate(42 36) scale(.62)">${byxor('#4a5aa8','#ffd23f')}</g>`,
+skisocks:()=>strumpa('#8fe0ff','#ff5fa2',28)+strumpa('#8fe0ff','#ff5fa2',-2), skipants:()=>byxor('#38427a','#ff8a3d'),
+helmetcap:()=>_p('M16 88Q14 10 50 10Q86 10 84 88Q50 98 16 88Z','#38427a')+_e(50,48,21,21,'#ffd9b8')+eyes(42,58,47),
+helmet:()=>_p('M10 62Q8 14 50 14Q92 14 90 62Q90 76 78 76Q70 50 50 50Q30 50 22 76Q10 76 10 62Z','#ff5a4d')+_p('M34 24Q50 18 66 24','none','stroke="#ffc2bd" stroke-width="6"')+_p('M22 76Q30 92 48 92','none','stroke-width="4"'),
+goggles:()=>_p('M2 44H98V58H2Z','#ff5a4d')+_p('M12 38Q12 24 28 24H72Q88 24 88 38V56Q88 74 70 74Q58 74 50 62Q42 74 30 74Q12 74 12 56Z','#8fe0ff')+_p('M26 46L38 34M34 52L48 38','none','stroke="#fff" stroke-width="5"'),
+'w-sun':()=>sol(50,50,24), 'w-partly':()=>sol(36,34,17)+`<g transform="translate(8 16) scale(.88)">${moln()}</g>`, 'w-cloud':()=>moln('#e6ecf8',0), 'w-rain':()=>moln('#c3cfe6',-14)+dropp(32,80,6)+dropp(52,86,6)+dropp(72,80,6),
+'w-snow':()=>moln('#e6ecf8',-14)+flinga(30,79,8)+flinga(52,86,8)+flinga(74,79,8), 'w-sleet':()=>moln('#c3cfe6',-14)+flinga(30,79,8)+dropp(52,85,6)+flinga(74,79,8),
+'w-fog':()=>moln('#e6ecf8',-16)+_p('M18 70H76M26 82H86M16 94H64','none','stroke="#a9b6d3" stroke-width="6"'), 'w-thunder':()=>moln('#aab6d6',-14)+_p('M52 58L36 80H50L44 98L68 72H54L62 58Z','#ffd23f'),
+bubbla:()=>_c(50,50,40,'#bfe9ff','fill-opacity=".55" stroke="#5bb8f5"')+_p('M26 42Q30 26 46 24','none','stroke="#fff" stroke-width="8"'),
+fisk:()=>fisk('#ff8a3d','#fff'), fiskbla:()=>fisk('#5bb8f5','#d9f4ff'),
+snacka:()=>_p('M50 84Q8 60 14 36Q30 10 50 14Q70 10 86 36Q92 60 50 84Z','#ffc2dc')+_p('M50 80V18M44 78L26 28M56 78L74 28','none','stroke="#e57aa8" stroke-width="4"'),
+flinga:()=>flinga(50,50,40,12,'#fff')+flinga(50,50,40,6,'#7cc8f7'),
+snogubbe:()=>_c(50,70,24,'#fff')+_c(50,36,18,'#fff')+_r(34,8,32,14,3,'#38427a')+_r(26,18,48,6,3,'#38427a')+eyes(44,56,34,{r:3})+_p('M50 39L66 43L50 45Z','#ff8a3d','stroke-width="2.5"')+_t('M34 52Q50 60 66 52','#ff5a4d',5,5)+_c(50,68,2.6,K,NS)+_c(50,78,2.6,K,NS)+_p('M28 64L12 52M72 64L88 52','none','stroke-width="4"'),
+krona:()=>_p('M12 78L8 28L32 48L50 16L68 48L92 28L88 78Z','#ffd23f')+_c(50,62,6,'#ff5a4d','stroke-width="2.5"')+_c(28,64,5,'#3a9bff','stroke-width="2.5"')+_c(72,64,5,'#3a9bff','stroke-width="2.5"'),
+honung:()=>_p('M20 34Q10 88 34 90H66Q90 88 80 34Z','#ffb703')+_r(16,18,68,17,7,'#fff3dc')+_p('M22 42Q34 66 42 46Q54 74 62 46Q70 58 78 42V36H21Z','#ffe27a',NS),
+hjarta:()=>hjarta('#ff5a7a'), hjartagron:()=>hjarta('#5fc95a'), hjartarosa:()=>hjarta('#ff8fc7'),
+tass:()=>_u(_e(50,66,24,19,'#ff9a3d')+_c(20,42,10,'#ff9a3d')+_c(39,26,10,'#ff9a3d')+_c(61,26,10,'#ff9a3d')+_c(80,42,10,'#ff9a3d')),
+ben:()=>`<g transform="rotate(-35 50 50)">${_u(_r(22,42,56,16,4,'#fff8e6')+_c(20,39,11,'#fff8e6')+_c(20,61,11,'#fff8e6')+_c(80,39,11,'#fff8e6')+_c(80,61,11,'#fff8e6'))}</g>`,
+garn:()=>_p('M74 74Q84 92 96 84')+_c(48,50,36,'#ff5fa2')+_p('M20 36Q48 26 76 34M14 50Q46 42 82 50M20 68Q44 58 74 72M38 16Q56 50 46 86','none','stroke="#ffc2dc" stroke-width="4"'),
+morot:()=>_p('M50 30Q34 10 26 20M50 30Q50 4 60 8M50 30Q70 12 78 24','none','stroke="#1fb57a" stroke-width="8"')+_p('M28 40Q30 26 50 26Q70 26 72 40Q66 74 50 96Q34 74 28 40Z','#ff8a3d')+_p('M32 50H44M56 62H64M40 74H48','none','stroke-width="3"'),
+blomma:()=>_u([...Array(5)].map((_,i)=>_c((50+24*Math.sin(i*Math.PI*.4)).toFixed(1),(50-24*Math.cos(i*Math.PI*.4)).toFixed(1),17,'#ff9ccc')).join(''))+_c(50,50,12,'#ffd23f'),
+blad:()=>blad('#5fc95a','#2f8a3a'), hostlov:()=>blad('#ff8a3d','#b84e14'), rottlov:()=>blad('#e8503a','#96271a'),
+bambu:()=>_r(40,4,18,92,6,'#7ccf5a')+_p('M40 34H58M40 66H58')+_p('M58 34Q76 14 92 24Q82 42 58 38Z','#4fae4a')+_p('M40 66Q22 48 8 58Q18 76 40 70Z','#4fae4a'),
+banan:()=>_p('M22 14Q14 74 74 88Q86 90 90 80Q46 66 36 14Q28 6 22 14Z','#ffd93b')+_p('M22 14Q28 6 36 14L34 22L22 22Z','#8d5637'),
+regnbage:()=>`<g fill="none" stroke-linecap="butt">${_p('M16.5 82A33.5 33.5 0 0 1 83.5 82','none','stroke-width="34"')}${_p('M6 80A44 44 0 0 1 94 80','none','stroke="#ff5a4d" stroke-width="7"')}${_p('M13 80A37 37 0 0 1 87 80','none','stroke="#ffd23f" stroke-width="7"')}${_p('M20 80A30 30 0 0 1 80 80','none','stroke="#5fc95a" stroke-width="7"')}${_p('M27 80A23 23 0 0 1 73 80','none','stroke="#3a9bff" stroke-width="7"')}</g>`,
+eld:()=>_p('M50 6Q84 36 82 64Q78 94 50 94Q22 94 18 64Q18 48 32 36Q34 48 42 48Q38 22 50 6Z','#ff7d33')+_p('M50 48Q68 62 64 76Q60 88 50 88Q38 88 36 74Q36 62 50 48Z','#ffd23f',NS),
+vulkan:()=>_p('M36 34L8 90H92L64 34Z','#8d6a5a')+_p('M36 34H64L72 50Q64 60 58 50Q52 66 44 50Q36 58 28 50Z','#ff5a4d')+_p('M50 28V8M34 24L26 12M66 24L74 12','none','stroke="#ff7d33" stroke-width="6"'),
+mane:()=>_p('M64 10Q28 14 26 50Q28 86 64 90Q14 100 8 50Q14 0 64 10Z','#ffe27a','transform="translate(14 0)"'),
+planet:()=>_c(50,50,28,'#ff9a5e')+_p('M28 40Q50 50 74 36','none','stroke="#ffd0ae" stroke-width="6"')+_p('M24 60Q0 74 10 78Q30 82 62 62Q98 38 90 26Q86 20 72 30','none','stroke-width="9"')+_p('M24 60Q0 74 10 78Q30 82 62 62Q98 38 90 26Q86 20 72 30','none','stroke="#b48cff" stroke-width="4"'),
+puff:()=>_u(_c(30,56,18,'#fff')+_c(54,44,22,'#fff')+_c(74,60,15,'#fff')+_c(50,64,16,'#fff')),
+flagga:()=>_t('M20 94V10','#e9b872',4,6)+_p('M22 12H88V56H22Z','#fff')+[0,1,2,3].map(i=>[0,1,2].map(j=>(i+j)%2?'':_r(22+i*16.5,12+j*14.7,16.5,14.7,0,K,NS)).join('')).join(''),
+dropp:()=>dropp(50,54,34,'#5bb8f5','')+_p('M32 64Q34 76 44 80','none','stroke="#fff" stroke-width="6"'),
+siren:()=>_r(16,72,68,16,6,'#d3d9ea')+_p('M26 72Q24 34 50 34Q76 34 74 72Z','#ff5a4d')+_p('M50 22V8M22 32L12 22M78 32L88 22','none','stroke="#ffb703" stroke-width="7"'),
+nackros:()=>_p('M50 24Q66 44 50 72Q34 44 50 24Z','#ffc2dc')+_p('M18 40Q42 42 50 72Q22 72 18 40ZM82 40Q58 42 50 72Q78 72 82 40Z','#ff9ccc')+_e(50,78,40,9,'#5fc95a')
+};
+function stjarna(x,y,r){let d='';for(let i=0;i<10;i++){const q=i%2?r*.52:r,a=-Math.PI/2+i*Math.PI/5;d+=(i?'L':'M')+(x+q*Math.cos(a)).toFixed(1)+' '+(y+q*Math.sin(a)).toFixed(1);}return _p(d+'Z','#ffd23f');}
+function hjartaLiten(x,y){return `<g transform="translate(${x-14} ${y-14}) scale(.28)" stroke-width="9">${_p('M50 86Q10 58 12 36Q14 16 32 16Q45 16 50 30Q55 16 68 16Q86 16 88 36Q90 58 50 86Z','#ff8fc7')}</g>`;}
+const pic=(k,cls='')=>svgA((PIC[k]||PIC.star)(),cls);
 /* ---------- data ---------- */
-const INH='<svg viewBox="0 0 64 64"><rect x="22" y="4" width="20" height="34" rx="7" fill="#ff8a3d"/><rect x="26" y="8" width="12" height="6" rx="3" fill="#ffd23f"/><path d="M18 34h28v14a6 6 0 0 1-6 6H24a6 6 0 0 1-6-6Z" fill="#3a7bff"/><rect x="8" y="42" width="16" height="12" rx="4" fill="#3a7bff"/><circle cx="6" cy="40" r="3" fill="#bfe6ff"/><circle cx="3" cy="48" r="2.5" fill="#bfe6ff"/><circle cx="6" cy="56" r="2" fill="#bfe6ff"/></svg>';
 const TASKS = [
-{id:'toa',   icon:'🚽', label:'Gått på toa',      say:'Gå på toaletten'},
-{id:'frukost',icon:'🥣', label:'Ätit frukost',     say:'Ät frukost'},
-{id:'tander',icon:'🪥', label:'Borstat tänderna', say:'Borsta tänderna'},
-{id:'inhalator',icon:'<svg viewBox="0 0 64 64"><rect x="22" y="4" width="20" height="34" rx="7" fill="#ff8a3d"/><rect x="26" y="8" width="12" height="6" rx="3" fill="#ffd23f"/><path d="M18 34h28v14a6 6 0 0 1-6 6H24a6 6 0 0 1-6-6Z" fill="#3a7bff"/><rect x="8" y="42" width="16" height="12" rx="4" fill="#3a7bff"/><circle cx="6" cy="40" r="3" fill="#bfe6ff"/><circle cx="3" cy="48" r="2.5" fill="#bfe6ff"/><circle cx="6" cy="56" r="2" fill="#bfe6ff"/></svg>', label:'Tagit inhalatorn', say:'Ta inhalatorn', only:['klas'], opt:'inhaler'},
-{id:'klader',icon:'👕', label:'Klätt på mig',     say:'Klä på dig'},
-{id:'har',   icon:'🪮', label:'Borstat håret',    say:'Borsta håret'},
-{id:'ute',   icon:'🧥', label:'Ytterkläder på',   say:'Ta på ytterkläderna'}
+{id:'toa', icon:pic('toa'), label:'Gått på toa',      say:'Gå på toaletten'},
+{id:'frukost', icon:pic('frukost'), label:'Ätit frukost',     say:'Ät frukost'},
+{id:'tander', icon:pic('tander'), label:'Borstat tänderna', say:'Borsta tänderna'},
+{id:'inhalator', icon:pic('inhalator'), label:'Tagit inhalatorn', say:'Ta inhalatorn', only:['klas'], opt:'inhaler'},
+{id:'klader', icon:pic('klader'), label:'Klätt på mig',     say:'Klä på dig'},
+{id:'har', icon:pic('har'), label:'Borstat håret',    say:'Borsta håret'},
+{id:'ute', icon:pic('ute'), label:'Ytterkläder på',   say:'Ta på ytterkläderna'}
 ];
 const EVENING = [
-{id:'av',    icon:'🧦', label:'Klätt av mig',     say:'Klä av dig'},
-{id:'toa',   icon:'🚽', label:'Gått på toa',      say:'Gå på toaletten'},
-{id:'tander',icon:'🪥', label:'Borstat tänderna', say:'Borsta tänderna'},
-{id:'inhalator',icon:INH, label:'Tagit inhalatorn', say:'Ta inhalatorn', only:['klas'], opt:'inhalerE'},
-{id:'nasolja',icon:'<svg viewBox="0 0 64 64"><rect x="27" y="4" width="10" height="14" rx="5" fill="#7bd3ff"/><rect x="22" y="16" width="20" height="6" rx="2" fill="#3a7bff"/><rect x="18" y="22" width="28" height="36" rx="9" fill="#ffffff" stroke="#3a7bff" stroke-width="3"/><rect x="22" y="32" width="20" height="12" rx="3" fill="#ffd23f"/><circle cx="14" cy="8" r="2.5" fill="#7bd3ff"/><circle cx="48" cy="6" r="2.5" fill="#7bd3ff"/><circle cx="20" cy="2.5" r="2" fill="#7bd3ff"/><circle cx="44" cy="1.5" r="1.8" fill="#7bd3ff"/></svg>', label:'Tagit näsolja', say:'Ta näsoljan', only:['harald'], opt:'noseOil'},
-{id:'naglar',icon:'✂️', label:'Klippt naglarna',  say:'Klipp naglarna', opt:'nails'},
-{id:'kram',  icon:'🧴', label:'Smort in mig',     say:'Smörj in dig med hudkräm', opt:'cream'},
-{id:'bok',   icon:'📚', label:'Valt godnattsaga', say:'Välj en godnattsaga', book:true}
+{id:'av', icon:pic('av'), label:'Klätt av mig',     say:'Klä av dig'},
+{id:'toa', icon:pic('toa'), label:'Gått på toa',      say:'Gå på toaletten'},
+{id:'tander', icon:pic('tander'), label:'Borstat tänderna', say:'Borsta tänderna'},
+{id:'inhalator', icon:pic('inhalator'), label:'Tagit inhalatorn', say:'Ta inhalatorn', only:['klas'], opt:'inhalerE'},
+{id:'nasolja', icon:pic('nasolja'), label:'Tagit näsolja', say:'Ta näsoljan', only:['harald'], opt:'noseOil'},
+{id:'naglar', icon:pic('naglar'), label:'Klippt naglarna',  say:'Klipp naglarna', opt:'nails'},
+{id:'kram', icon:pic('kram'), label:'Smort in mig',     say:'Smörj in dig med hudkräm', opt:'cream'},
+{id:'bok', icon:pic('bok'), label:'Valt godnattsaga', say:'Välj en godnattsaga', book:true}
 ];
 /* ---------- morgon eller kväll ---------- */
 function autoMode(){const h=new Date().getHours();return (h>=16||h<3)?'kvall':'morgon';}
@@ -408,9 +520,9 @@ const HOME={name:'Lidingö',lat:59.3667,lon:18.15};
 const ARE={name:'Åre',lat:63.399,lon:13.0815};
 const SKI=['baselayer','skisocks','fleece','skipants','skiboots','skijacket','neck','helmetcap','helmet','goggles','mittens'];
 const SPECIALS={
-'2026-12-10':{theme:'winter',place:ARE,dest:'att åka till Åre',goal:'🏔️',finish:'🚗 Redo att åka till Åre! 🏔️',sub:' – idag åker vi till Åre! 🚗',clothes:['jacket','beanie','mittens','sneakers'],tip:'Resdag! Bilkläder idag – skidkläderna åker i bagaget.'},
-'2026-12-11':{theme:'winter',place:ARE,dest:'för skidbacken',goal:'⛷️',finish:'⛷️ Redo för skidbacken! ⛷️',sub:' – skiddag i Åre! ⛷️',clothes:SKI,tip:'Skiddag! Underställ och skidstrumpor först, hjälm och vantar sist.'},
-'2026-12-12':{theme:'winter',place:ARE,dest:'för skidbacken',goal:'⛷️',finish:'⛷️ Redo för skidbacken! ⛷️',sub:' – skiddag i Åre! ⛷️',clothes:SKI,tip:'Skiddag! Underställ och skidstrumpor först, hjälm och vantar sist.'},
+'2026-12-10':{theme:'winter',place:ARE,dest:'att åka till Åre',goal:'berg',finish:'Redo att åka till Åre!',sub:' – idag åker vi till Åre!',clothes:['jacket','beanie','mittens','sneakers'],tip:'Resdag! Bilkläder idag – skidkläderna åker i bagaget.'},
+'2026-12-11':{theme:'winter',place:ARE,dest:'för skidbacken',goal:'backe',finish:'Redo för skidbacken!',sub:' – skiddag i Åre!',clothes:SKI,tip:'Skiddag! Underställ och skidstrumpor först, hjälm och vantar sist.'},
+'2026-12-12':{theme:'winter',place:ARE,dest:'för skidbacken',goal:'backe',finish:'Redo för skidbacken!',sub:' – skiddag i Åre!',clothes:SKI,tip:'Skiddag! Underställ och skidstrumpor först, hjälm och vantar sist.'},
 '2026-12-13':{theme:'winter',place:ARE}
 };
 function specialFor(iso){return SPECIALS[iso]||null;}
@@ -418,7 +530,7 @@ function weatherDate(){const d=new Date(); if(d.getHours()>=17) d.setDate(d.getD
 function placeFor(d){const sp=specialFor(isoDate(d)); return (sp&&sp.place)||HOME;}
 function todaySpecial(){return specialFor(isoDate(new Date()));}
 /* dagens texter: specialdag > helg > vanlig förskoledag */
-function dayText(){const d=new Date(), wk=d.getDay()===0||d.getDay()===6; const base=wk?{dest:'för dagen',finish:'🎉 Redo för dagen! 🎉',goal:'🎈',sub:' – det är helg! 🎈'}:{}; return Object.assign({},base,todaySpecial()||{});}
+function dayText(){const d=new Date(), wk=d.getDay()===0||d.getDay()===6; const base=wk?{dest:'för dagen',finish:'Redo för dagen!',goal:'lekplats',sub:' – det är helg!'}:{}; return Object.assign({},base,todaySpecial()||{});}
 let WEATHER=null; // {date, place, updated, source, hours:[{h,t,f,p,type,icon}]}
 const WKEY='morgonuppdraget-weather';
 try{ WEATHER=JSON.parse(localStorage.getItem(WKEY))||null; }catch(e){}
@@ -431,59 +543,54 @@ if(c>=95) return 'thunder'; if((c>=51&&c<=65)||(c>=80&&c<=82)) return 'rain'; re
 let lastWKey='';
 async function fetchWeather(){
 const P=placeFor(weatherDate()); lastWKey=isoDate(weatherDate())+P.name;
-const url=`https://api.open-meteo.com/v1/forecast?latitude=${P.lat}&longitude=${P.lon}`+
-`&hourly=temperature_2m,apparent_temperature,precipitation,rain,showers,snowfall,weather_code&timezone=Europe%2FStockholm&forecast_days=2`;
+const url=x=>`https://api.open-meteo.com/v1/forecast?latitude=${P.lat}&longitude=${P.lon}`+
+`&hourly=temperature_2m,apparent_temperature,precipitation,rain,showers,snowfall,weather_code${x}&timezone=Europe%2FStockholm&forecast_days=2`;
 try{
-const r=await fetch(url,{cache:'no-store'}); if(!r.ok) throw new Error(r.status);
-const j=await r.json(), H=j.hourly, days={};
+let r=await fetch(url(',snow_depth'),{cache:'no-store'}); if(!r.ok) r=await fetch(url(''),{cache:'no-store'}); if(!r.ok) throw new Error(r.status);
+const j=await r.json(), H=j.hourly, days={}, sky={};
 H.time.forEach((t,i)=>{
+sky[t.slice(0,13)]=[codeIcon(H.weather_code[i]),H.snow_depth?H.snow_depth[i]||0:0];
 const [d,hh]=t.split('T'), h=parseInt(hh,10); if(h<6||h>17) return;
 const snow=H.snowfall[i]||0, rain=(H.rain[i]||0)+(H.showers[i]||0), icon=codeIcon(H.weather_code[i]);
 const type=snow>0&&rain>0?'sleet':snow>0?'snow':rain>0?(icon==='sleet'?'sleet':'rain'):'';
 (days[d]=days[d]||[]).push({h,t:H.temperature_2m[i],f:H.apparent_temperature[i],p:H.precipitation[i]||0,type,icon});
 });
 const now=new Date();
-WEATHER={days,place:P.name,source:'Open-Meteo',updated:now.toLocaleTimeString('sv-SE',{hour:'2-digit',minute:'2-digit'})+' '+now.toLocaleDateString('sv-SE',{day:'numeric',month:'short'})};
+WEATHER={days,sky,place:P.name,source:'Open-Meteo',updated:now.toLocaleTimeString('sv-SE',{hour:'2-digit',minute:'2-digit'})+' '+now.toLocaleDateString('sv-SE',{day:'numeric',month:'short'})};
 try{localStorage.setItem(WKEY,JSON.stringify(WEATHER));}catch(e){}
-renderWeather(); render();
+renderWeather(); applyScene(); render();
 }catch(e){ /* offline: behåll senast sparade prognos */ }
 }
-const WICON={sun:'☀️',partly:'⛅',cloud:'☁️',rain:'🌧️',snow:'🌨️',sleet:'🌨️',fog:'🌫️',thunder:'⛈️'};
-const SVG={
-beanie:'<svg viewBox="0 0 40 40"><circle cx="20" cy="7" r="5" fill="#ff5fa2"/><path d="M6 28 Q6 10 20 10 Q34 10 34 28Z" fill="#ff8a3d"/><rect x="4" y="26" width="32" height="9" rx="4" fill="#ffd23f"/><path d="M9 28v5M14 28v5M19 28v5M24 28v5M29 28v5" stroke="#e0a800" stroke-width="2"/></svg>',
-overall:'<svg viewBox="0 0 40 40"><path d="M12 4h16l6 10v6l-4 1v-6l-1 0v23h-8V22h-2v16h-8V15h-1v6l-4-1v-6Z" fill="#3a7bff"/><rect x="15" y="4" width="10" height="5" rx="2" fill="#ffd23f"/><path d="M20 9v14" stroke="#fff" stroke-width="1.5"/></svg>',
-rainsuit:'<svg viewBox="0 0 40 40"><path d="M14 3h12l8 9v7l-4 1v-5h-1v12H11V15h-1v5l-4-1v-7Z" fill="#ffd23f"/><path d="M11 27h18v11h-7V31h-4v7h-7Z" fill="#ffb703"/><circle cx="20" cy="5" r="3" fill="#ff8a3d"/><path d="M20 8v18" stroke="#e0a800" stroke-width="1.5"/></svg>',
-boots:'<svg viewBox="0 0 40 40"><path d="M8 6h10v20h12q6 0 6 6v4H8Z" fill="#1fb57a"/><rect x="8" y="34" width="28" height="3" rx="1.5" fill="#148a5b"/><rect x="8" y="6" width="10" height="4" fill="#7be07b"/></svg>'
-};
+const WICON={};['sun','partly','cloud','rain','snow','sleet','fog','thunder'].forEach(k=>WICON[k]=pic('w-'+k));
 const ITEMS={
-overall:{i:SVG.overall,l:'Vinteroverall'},
-rainsuit:{i:SVG.rainsuit,l:'Regnställ'},
-rainsuitF:{i:SVG.rainsuit,l:'Fodrat regnställ'},
-jacket:{i:'🧥',l:'Jacka'},
-thinjacket:{i:'🧥',l:'Tunn jacka'},
-sweater:{i:'👕',l:'Tröja räcker'},
-beanie:{i:SVG.beanie,l:'Mössa'},
-thinbeanie:{i:SVG.beanie,l:'Tunn mössa'},
-mittens:{i:'🧤',l:'Vantar'},
-scarf:{i:'🧣',l:'Tub/halsduk'},
-winterboots:{i:'🥾',l:'Vinterkängor'},
-boots:{i:SVG.boots,l:'Stövlar'},
-bootsF:{i:SVG.boots,l:'Fodrade stövlar'},
-shoes:{i:'👟',l:'Skor'},
-cap:{i:'🧢',l:'Keps'},
-sun:{i:'🧴',l:'Solkräm'},
-wool:{i:'🧦',l:'Ullunderställ'},
-sneakers:{i:'👟',l:'Sneakers'},
-baselayer:{i:'👕',l:'Underställ'},
-skisocks:{i:'🧦',l:'Skidstrumpor'},
-fleece:{i:'🐑',l:'Fleecekläder'},
-skipants:{i:'👖',l:'Skidbyxor'},
-skiboots:{i:'🥾',l:'Pjäxor'},
-skijacket:{i:'🧥',l:'Skidjacka'},
-neck:{i:'🧣',l:'Halskrage'},
-helmetcap:{i:SVG.beanie,l:'Hjälmmössa'},
-helmet:{i:'⛑️',l:'Hjälm'},
-goggles:{i:'🥽',l:'Skidglasögon'}
+overall:{i:pic('overall'),l:'Vinteroverall'},
+rainsuit:{i:pic('regn'),l:'Regnställ'},
+rainsuitF:{i:pic('regn'),l:'Fodrat regnställ'},
+jacket:{i:pic('jacket'),l:'Jacka'},
+thinjacket:{i:pic('thinjacket'),l:'Tunn jacka'},
+sweater:{i:pic('sweater'),l:'Tröja räcker'},
+beanie:{i:pic('beanie'),l:'Mössa'},
+thinbeanie:{i:pic('thinbeanie'),l:'Tunn mössa'},
+mittens:{i:pic('mittens'),l:'Vantar'},
+scarf:{i:pic('scarf'),l:'Tub/halsduk'},
+winterboots:{i:pic('winterboots'),l:'Vinterkängor'},
+boots:{i:pic('boots'),l:'Stövlar'},
+bootsF:{i:pic('bootsF'),l:'Fodrade stövlar'},
+shoes:{i:pic('shoes'),l:'Skor'},
+cap:{i:pic('cap'),l:'Keps'},
+sun:{i:pic('sun'),l:'Solkräm'},
+wool:{i:pic('wool'),l:'Ullunderställ'},
+sneakers:{i:pic('sneakers'),l:'Sneakers'},
+baselayer:{i:pic('baselayer'),l:'Underställ'},
+skisocks:{i:pic('skisocks'),l:'Skidstrumpor'},
+fleece:{i:pic('fleece'),l:'Fleecekläder'},
+skipants:{i:pic('skipants'),l:'Skidbyxor'},
+skiboots:{i:pic('skiboots'),l:'Pjäxor'},
+skijacket:{i:pic('skijacket'),l:'Skidjacka'},
+neck:{i:pic('neck'),l:'Halskrage'},
+helmetcap:{i:pic('helmetcap'),l:'Hjälmmössa'},
+helmet:{i:pic('helmet'),l:'Hjälm'},
+goggles:{i:pic('goggles'),l:'Skidglasögon'}
 };
 function weatherToday(){
 if(!WEATHER||!WEATHER.days) return null;
@@ -522,8 +629,8 @@ return {items:it,tips,cold,rainy,snowy};
 }
 function renderWeather(){
 const box=document.getElementById('weather'); const w=weatherToday();
-if(!w){ box.innerHTML='<div class="wcard"><div class="wicon">🌤️</div><div class="wclothes"><div class="h">Hämtar väderprognosen…</div><div class="wtip">Saknas internet? Titta ut genom fönstret och välj kläder själva idag!</div></div></div>'; const sp0=specialFor(isoDate(weatherDate())); WEAR=sp0&&sp0.clothes?{items:sp0.clothes,tips:[sp0.tip]}:null;
-if(WEAR) box.innerHTML=`<div class="wcard"><div class="wicon">🌤️</div><div class="wclothes"><div class="h">👀 Det här ska vi ha på oss:</div><div class="chips">${WEAR.items.map(k=>`<span class="chip"><span class="ci">${ITEMS[k].i}</span>${ITEMS[k].l}</span>`).join('')}</div><div class="wtip">💡 ${WEAR.tips.join(' ')}</div><div class="wsrc">Hämtar väderprognosen…</div></div></div>`;
+if(!w){ box.innerHTML='<div class="wcard"><div class="wicon">'+WICON.partly+'</div><div class="wclothes"><div class="h">Hämtar väderprognosen…</div><div class="wtip">Saknas internet? Titta ut genom fönstret och välj kläder själva idag!</div></div></div>'; const sp0=specialFor(isoDate(weatherDate())); WEAR=sp0&&sp0.clothes?{items:sp0.clothes,tips:[sp0.tip]}:null;
+if(WEAR) box.innerHTML=`<div class="wcard"><div class="wicon">${WICON.partly}</div><div class="wclothes"><div class="h">Det här ska vi ha på oss:</div><div class="chips">${WEAR.items.map(k=>`<span class="chip"><span class="ci">${ITEMS[k].i}</span>${ITEMS[k].l}</span>`).join('')}</div><div class="wtip">${WEAR.tips.join(' ')}</div><div class="wsrc">Hämtar väderprognosen…</div></div></div>`;
 return; }
 const spw=specialFor(isoDate(weatherDate()));
 let rec=recommend(w); if(spw&&spw.clothes) rec={...(rec||{}),items:spw.clothes,tips:[spw.tip]}; WEAR=rec;
@@ -531,12 +638,12 @@ const m=w.hours.find(h=>h.h===7)||w.hours[0];
 const pick=[7,10,13,16].map(h=>w.hours.find(x=>x.h===h)).filter(Boolean);
 const lbl={7:'Morgon',10:'Förmiddag',13:'Lunch',16:'Hämtning'};
 box.innerHTML=`<div class="wcard" id="wcard">
-<div class="wnow"><div class="wicon">${WICON[m.icon]||'🌤️'}</div>
+<div class="wnow"><div class="wicon">${WICON[m.icon]||WICON.partly}</div>
 <div class="wtemp">${Math.round(m.t)}°<small>${w.place} ${w.tomorrow?'i morgon ':''}kl ${m.h}</small></div></div>
 <div class="wtimes">${pick.map(h=>`<div class="wt"><b>${lbl[h.h]||h.h}</b><div class="e">${WICON[h.icon]||''}</div><div class="d">${Math.round(h.t)}°</div></div>`).join('')}</div>
-${rec?`<div class="wclothes"><div class="h">👀 ${w.tomorrow?'I morgon ska vi ha på oss:':'Det här ska vi ha på oss idag:'}</div>
+${rec?`<div class="wclothes"><div class="h">${w.tomorrow?'I morgon ska vi ha på oss:':'Det här ska vi ha på oss idag:'}</div>
 <div class="chips">${rec.items.map(k=>`<span class="chip"><span class="ci">${ITEMS[k].i}</span>${ITEMS[k].l}</span>`).join('')}</div>
-${rec.tips.length?`<div class="wtip">💡 ${rec.tips.join(' ')}</div>`:''}
+${rec.tips.length?`<div class="wtip">${rec.tips.join(' ')}</div>`:''}
 <div class="wsrc">Prognos från ${w.source}, uppdaterad ${w.updated}</div></div>`:''}
 </div>`;
 document.getElementById('wcard').addEventListener('click',()=>{
@@ -640,12 +747,114 @@ const v=bestVoice(); if(v){u.voice=v;u.lang=v.lang;}
 const nice=v&&voiceScore(v)>=150; u.rate=nice?1:.95; u.pitch=nice?1.05:1.15;
 speechSynthesis.cancel(); speechSynthesis.speak(u);}catch(e){}
 }
+/* ---------- årstid och väder just nu (styr bakgrunden och vägen) ---------- */
+function sceneNow(){
+const d=new Date(), m=d.getMonth(), sp=todaySpecial(), special=!!(sp&&sp.theme==='winter');
+const season=special||m===11||m<2?'winter':m<5?'spring':m<8?'summer':'autumn';
+let wx=null, depth=0;
+if(WEATHER&&WEATHER.sky&&WEATHER.place===placeFor(d).name){const q=WEATHER.sky[isoDate(d)+'T'+String(d.getHours()).padStart(2,'0')]; if(q){wx=q[0];depth=q[1]||0;}}
+if(special) wx='snow';
+return {season,wx:wx||'partly',snow:special||depth>=.02||wx==='snow',special,night:MODE()==='kvall'};
+}
+const SKY={sun:['#6fcbff','#d3f3ff'],partly:['#7fd3ff','#d8f4ff'],cloud:['#a3c3dd','#e3edf5'],fog:['#bccbd8','#eaf0f4'],rain:['#8fb0cd','#d3e2ec'],sleet:['#9db6ce','#dfe9f1'],snow:['#a5cbe8','#eef7fd'],thunder:['#8092b5','#c6d2e2']};
+const LAND={winter:['#b7c9a8','#98b48c'],spring:['#b5e79a','#86d472'],summer:['#9be38b','#5fc95a'],autumn:['#e2cf83','#c3b35a']};
+const LANDN={winter:['#40557c','#334468'],spring:['#3a6470','#2b4e5c'],summer:['#356a66','#275450'],autumn:['#5c5470','#453f5c']};
+function landCols(s){return s.snow?(s.night?['#a9bbe0','#cfdcf4']:['#e3f0fc','#ffffff']):(s.night?LANDN:LAND)[s.season];}
+function trad(x,y,k,s,kind){ // träd efter årstid; gran är grön året om
+const dk=s.night, g=`<g transform="translate(${x} ${y}) scale(${k})" stroke="${K}" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">`;
+if(kind==='gran'){const f=dk?'#23594f':'#2f9463';
+return g+_r(-3,-8,6,9,1,'#8d5a3a')+[[-8,20,18],[-22,17,16],[-35,13,15]].map(q=>_p(`M${-q[1]} ${q[0]}L0 ${q[0]-q[2]-6}L${q[1]} ${q[0]}Z`,f)+(s.snow?_p(`M${-q[1]*.45} ${q[0]-(q[2]+6)*.55}L0 ${q[0]-q[2]-6}L${q[1]*.45} ${q[0]-(q[2]+6)*.55}Q${q[1]*.2} ${q[0]-(q[2]+6)*.35} 0 ${q[0]-(q[2]+6)*.55}Q${-q[1]*.2} ${q[0]-(q[2]+6)*.35} ${-q[1]*.45} ${q[0]-(q[2]+6)*.55}Z`,'#fff',NS):'')).join('')+'</g>';}
+const f={winter:'',spring:dk?'#47806a':'#a6e07f',summer:dk?'#2f7a55':'#54c257',autumn:dk?'#a8603a':'#ff9a3d'}[s.season];
+if(s.season==='winter') return g+_p('M0 0V-26M0 -14L-13 -30M0 -18L12 -34M-6 -22L-15 -22M6 -26L15 -25M0 -26L-3 -40M0 -26L5 -39','none',`stroke="${dk?'#1d2347':'#7a5a48'}" stroke-width="4"`)+(s.snow?_p('M-13 -31L-6 -23M12 -35L6 -27','none','stroke="#fff" stroke-width="2.5"'):'')+'</g>';
+const dots=s.season==='spring'?[[-9,-30],[6,-36],[10,-24],[-3,-22]].map(q=>_c(q[0],q[1],3.2,'#ff9ccc',NS)).join(''):s.season==='autumn'?[[-9,-28],[7,-35],[9,-23]].map(q=>_c(q[0],q[1],3.5,dk?'#c9783f':'#ffc34d',NS)).join(''):[[-8,-32],[8,-26]].map(q=>_c(q[0],q[1],4,dk?'#3d9168':'#7ddb74',NS)).join('');
+return g+_r(-3,-14,6,15,1,'#8d5a3a')+_u(_c(-9,-25,10,f)+_c(9,-25,10,f)+_c(0,-33,12,f),5.2)+dots+'</g>';
+}
+function hus(x,y,f,tak,s,i){const on=s.night?'#ffe27a':'#d9f4ff';
+return `<g transform="translate(${x} ${y})" stroke="${K}" stroke-width="2" stroke-linejoin="round">${_r(-13,-20,26,21,1,f)}${_p('M-17 -19L0 -35L17 -19Z',s.snow?'#fff':tak)}<rect class="${s.night?'wl':''}" data-i="${i}" x="-8" y="-14" width="7" height="8" fill="${on}"/>${_r(3,-12,6,13,1,tak)}</g>`;}
+/* vägens mål */
+const GOAL={
+skola:s=>_r(-24,-32,48,34,2,'#ffd23f')+_p('M-30 -31L0 -56L30 -31Z',s.snow?'#fff':'#ff5a4d')+_c(0,-39,5.5,'#fff')+_p('M0 -42V-39H3','none','stroke-width="1.6"')+_r(-6,-17,12,19,2,'#3a7bff')+_r(-20,-24,10,10,1.5,'#d9f4ff')+_r(10,-24,10,10,1.5,'#d9f4ff')+_p('M0 -56V-72','none')+_p('M0 -72L15 -67L0 -62Z','#1fb57a'),
+sang:()=>_r(-31,-42,62,44,3,'#ffe9b0')+_p('M-37 -41L0 -68L37 -41Z','#7a4fd6')+_r(-6,-38,13,11,2,'#26286e')+_c(1,-32,3,'#ffe27a',NS)+_r(-27,-23,5,25,2,'#a5673f')+_r(22,-13,5,15,2,'#a5673f')+_r(-24,-12,48,9,3,'#fff')+_p('M-8 -13Q8 -20 24 -12V-3H-8Z','#ff8fc7')+_r(-22,-17,13,7,3.5,'#fff'),
+berg:()=>_p('M-40 2L-6 -58L8 -36L18 -48L36 2Z','#8fa6d6')+_p('M-18 -37L-6 -58L6 -38L-1 -42L-7 -35L-12 -41ZM12 -41L18 -48L24 -33L18 -37Z','#fff')+_r(-14,-14,24,16,1,'#a5673f')+_p('M-19 -13L-2 -26L15 -13Z','#fff')+_r(-6,-8,8,10,1,'#ffe27a'),
+backe:()=>_p('M-40 2Q-8 -2 34 -52V2Z','#fff')+_p('M-34 -30L34 -64','none')+_p('M30 -66V-46','none','stroke-width="4"')+_p('M-6 -44V-36M-13 -36H1','none')+_p('M-20 -4L-18 -14M4 -14L6 -25','none','stroke="#ff5a4d" stroke-width="3.5"'),
+lekplats:()=>_p('M-28 2L-18 -38L-8 2M10 2L20 -38L30 2M-18 -38H20','none','stroke="#7a4fd6" stroke-width="4.5"')+_p('M-6 -38V-12M8 -38V-12','none')+_r(-9,-13,20,5,2,'#ff5a4d')+_p('M27 -40Q30 -46 27 -50','none')+_e(27,-60,9,11,'#ff8fc7')
+};
+/* vägens kurva, uträknad en gång */
+const ROAD=(()=>{const S=[[[28,106],[68,88],[95,88],[130,100]],[[130,100],[165,112],[198,119],[235,103]],[[235,103],[262,92],[284,92],[304,97]]],P=[];let L=0;
+S.forEach(b=>{for(let i=0;i<=40;i++){const t=i/40,u=1-t,q=[0,1].map(k=>u*u*u*b[0][k]+3*u*u*t*b[1][k]+3*u*t*t*b[2][k]+t*t*t*b[3][k]);if(P.length)L+=Math.hypot(q[0]-P[P.length-1][0],q[1]-P[P.length-1][1]);P.push([q[0],q[1],L]);}});
+return {P,L};})();
+function roadAt(t){const L=ROAD.L*Math.max(0,Math.min(1,t));return ROAD.P.find(p=>p[2]>=L)||ROAD.P[ROAD.P.length-1];}
+function roadD(t){const L=ROAD.L*t+.01;return ROAD.P.filter(p=>p[2]<=L).map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join('');}
+const ROAD_END=.9;
+function world(pid,n){
+const s=sceneNow(), sky=s.night?['#0f1748','#4b3b8f']:SKY[s.wx], [l1,l2]=landCols(s), goal=s.night?'sang':(dayText().goal||'skola'), klar=['sun','partly'].includes(s.wx);
+const road=s.night?'#6a6796':s.snow?'#cfdcec':'#f0d9a8', molnf=s.night?'#5a5aa0':klar?'#fff':'#dbe4ee';
+let h=`<svg class="world" id="w-${pid}" viewBox="0 0 360 132" aria-hidden="true"><defs><linearGradient id="sky-${pid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sky[0]}"/><stop offset="1" stop-color="${sky[1]}"/></linearGradient></defs><rect width="360" height="132" fill="url(#sky-${pid})"/>`;
+if(s.night){ if(klar) h+=[[22,16],[58,30],[92,12],[128,26],[190,14],[232,30],[262,12],[340,18]].map((q,i)=>`<circle class="tw" style="animation-delay:-${i*.4}s" cx="${q[0]}" cy="${q[1]}" r="1.6" fill="#fff"/>`).join('');
+h+=`<g transform="translate(150 6) scale(.26)" stroke="${K}" stroke-width="6">${PIC.mane()}</g>`;}
+else if(klar) h+=`<g transform="translate(16 4) scale(.36)" stroke="${K}" stroke-width="6">${sol(50,50,24)}</g>`;
+h+=(klar?[[210,2,.34]]:[[14,0,.42],[104,-4,.36],[186,0,.44]]).map((q,i)=>`<g transform="translate(${q[0]} ${q[1]}) scale(${q[2]})" stroke="${K}" stroke-width="5"><g class="wcl" style="animation-delay:-${i*3}s">${moln(molnf)}</g></g>`).join('');
+h+=_p('M0 76Q50 48 112 70T230 64T360 60V132H0Z',l1,`stroke="${K}" stroke-width="2" stroke-opacity=".35"`);
+h+=trad(20,78,.72,s,'gran')+hus(62,74,'#ff8f7a','#b83232',s,0)+trad(92,76,.8,s)+hus(132,80,'#8fe0ff','#3a7bff',s,1)+trad(162,80,.8,s,'gran')+trad(186,79,.75,s)+hus(222,78,'#ffe27a','#1fb57a',s,2)+trad(252,76,.72,s);
+h+=_p('M0 98Q60 78 128 92T262 88T360 84V132H0Z',l2);
+h+=`<path d="${roadD(1)}" fill="none" stroke="${K}" stroke-width="17" stroke-linecap="round"/><path d="${roadD(1)}" fill="none" stroke="${road}" stroke-width="13" stroke-linecap="round"/><path class="wprog" d="" fill="none" stroke="#ffc933" stroke-width="13" stroke-linecap="round"/><path d="${roadD(1)}" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="2" stroke-dasharray="7 8"/>`;
+h+=`<g transform="translate(320 101)" stroke="${K}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">${GOAL[goal](s)}</g>`;
+for(let i=0;i<n;i++){const q=roadAt(ROAD_END*(i+1)/n);h+=`<g class="wstop" transform="translate(${q[0].toFixed(1)} ${(q[1]+14).toFixed(1)}) scale(.13)" stroke="${K}" stroke-width="12"><g transform="translate(-50 -54)">${stjarna(50,54,44)}</g></g>`;}
+if(s.season==='summer'&&!s.snow) h+=[[46,118],[150,124],[206,126],[90,112]].map((q,i)=>_c(q[0],q[1],2.6,['#ff8fc7','#fff','#ffd23f','#fff'][i],NS)).join('');
+h+=`<g class="runner"><g class="hopp">${gubbeVag(state.animal[pid])}</g></g>`;
+if(s.wx==='rain'||s.wx==='thunder'||s.wx==='sleet') h+=[...Array(16)].map((_,i)=>`<path class="wr" style="animation-delay:-${(i*.37%1).toFixed(2)}s" d="M${10+i*23} -12l-3 9" stroke="${s.night?'#a9c6ff':'#3a8fe0'}" stroke-width="2" stroke-linecap="round"/>`).join('');
+if(s.wx==='snow'||s.wx==='sleet') h+=[...Array(18)].map((_,i)=>`<circle class="ws" style="animation-delay:-${(i*1.7%5).toFixed(2)}s" cx="${6+i*20}" cy="-6" r="${1.8+i%3*.7}" fill="#fff"/>`).join('');
+if(s.wx==='fog') h+='<rect class="wfog" y="46" width="360" height="40" fill="#fff" opacity=".45"/>';
+return h+'</svg>';
+}
+/* gubbens plats på vägen glider mjukt, även om kortet ritas om under tiden */
+const POS={}, TWEEN={};
+function placeRunner(pid){
+const w=document.getElementById('w-'+pid); if(!w) return;
+const t=POS[pid]||0, q=roadAt(t*ROAD_END);
+w.querySelector('.runner').setAttribute('transform',`translate(${q[0].toFixed(1)} ${q[1].toFixed(1)})`);
+w.querySelector('.wprog').setAttribute('d',t>.005?roadD(t*ROAD_END):'');
+}
+function moveRunner(pid,to,anim){
+cancelAnimationFrame(TWEEN[pid]);
+if(!anim){POS[pid]=to;placeRunner(pid);return;}
+const from=POS[pid]||0; let t0=null;
+const step=ts=>{if(t0===null)t0=ts;const k=Math.min(1,(ts-t0)/900),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;POS[pid]=from+(to-from)*e;placeRunner(pid);if(k<1)TWEEN[pid]=requestAnimationFrame(step);};
+TWEEN[pid]=requestAnimationFrame(step);
+}
+/* morgon: vaknar vid första bocken. kväll: sömnigare för varje bock, somnar på slutet */
+function mood(pid){const n=count(pid), f=n/tasksFor(pid).length; return MODE()==='kvall'?(f===0?0:f<.5?1:f<1?2:3):(n?0:1);}
+function setMood(pid){const m=mood(pid);
+document.querySelectorAll(`#pl-${pid} .gubbe, .tab.t-${pid} .gubbe`).forEach(g=>{g.classList.remove('m0','m1','m2','m3');g.classList.add('m'+m);});
+const av=document.querySelector(`#pl-${pid} .avatar`); if(av) av.classList.toggle('sover',m===3);}
+function skutt(pid){document.querySelectorAll(`#pl-${pid} .avatar .gubbe, #pl-${pid} .hopp`).forEach(g=>{g.classList.remove('skutt');void g.getBoundingClientRect();g.classList.add('skutt');});}
+/* ---------- bakgrunden bakom korten ---------- */
+let sceneKey='';
+function sceneId(){const s=sceneNow();return [s.season,s.wx,s.snow,s.special,s.night].join();}
+function applyScene(){
+const s=sceneNow(); sceneKey=sceneId();
+const klar=['sun','partly'].includes(s.wx), sky=SKY[s.wx], [l1,l2]=landCols(s), R=(a,b)=>a+Math.random()*(b-a);
+document.body.style.background=s.night?'':`linear-gradient(180deg,${sky[0]} 0%,${sky[1]} 70%)`;
+document.body.classList.toggle('mulet',!klar);
+document.getElementById('sun').innerHTML=svgA(`<g class="mjuk">${sol(50,50,26)}</g>`);
+document.getElementById('clouds').innerHTML=(s.wx==='sun'?[]:klar?[0,1]:[0,1,2,3,4]).map(i=>`<div class="cl" style="top:${[60,170,20,120,240][i]}px;font-size:${[150,110,190,130,160][i]}px;animation-duration:${[70,95,85,110,78][i]}s;animation-delay:-${[10,60,45,85,30][i]}s">${svgA(`<g class="mjuk">`+moln(s.night?'#55549a':klar?'#fff':'#eef3f8')+'</g>')}</div>`).join('');
+const xs=[60,150,270,420,560,700,850,980,1090,1160];
+document.getElementById('land').innerHTML=`<svg viewBox="0 0 1200 170" preserveAspectRatio="xMidYMax slice">${_p('M0 100Q150 40 300 90T600 85T900 80T1200 90V170H0Z',l1)}${xs.map((x,i)=>trad(x,[88,72,88,98,92,78,84,88,92,92][i],1.25,s,i%2?'':'gran')).join('')}${_p('M0 135Q200 90 420 130T820 125T1200 120V170H0Z',l2)}${!s.snow&&(s.season==='summer'||s.season==='spring')?[...Array(26)].map((_,i)=>_c(20+i*46,140+i*37%24,4,['#ff8fc7','#fff','#ffd23f'][i%3],NS)).join(''):''}</svg>`+
+(s.snow?`<span class="gu" style="left:5%">${pic('snogubbe')}</span><span class="gu" style="right:6%">${pic('snogubbe')}</span>`:'')+(s.special?`<span class="ak">${gubbe('⛷️')}</span><span class="ak" style="animation-delay:-9s;animation-duration:22s">${gubbe('🏂')}</span>`:'');
+let h='';
+const fall=(n,ch,a,b,t1,t2,cls)=>{for(let i=0;i<n;i++)h+=`<span class="fl ${cls||''}" style="left:${R(0,100).toFixed(1)}%;font-size:${R(a,b).toFixed(0)}px;animation-duration:${R(t1,t2).toFixed(1)}s;animation-delay:-${R(0,t2).toFixed(1)}s;--dx:${R(-60,60).toFixed(0)}px">${ch(i)}</span>`;};
+if(s.wx==='snow'||s.wx==='sleet') fall(s.wx==='snow'?40:18,()=>'<i></i>',6,16,7,15,'sn');
+if(['rain','thunder','sleet'].includes(s.wx)) fall(s.wx==='sleet'?25:55,()=>'<i></i>',14,24,.8,1.3,'rn');
+if(klar&&!s.snow&&s.season==='autumn') fall(14,i=>pic(['hostlov','rottlov'][i%2]),18,30,9,17);
+if(klar&&!s.snow&&s.season==='spring') fall(10,()=>pic('blomma'),12,20,11,19);
+document.getElementById('winter').innerHTML=h;
+}
 /* ---------- rendering ---------- */
 const main=document.getElementById('players');
 let activeTab=(()=>{try{return localStorage.getItem('morgonuppdraget-tab')||'harald'}catch(e){return 'harald'}})();
 function renderTabs(){
 document.getElementById('tabs').innerHTML=PLAYERS.map(p=>`<button class="tab t-${p.id} ${p.id===activeTab?'active':''}" data-p="${p.id}">
-<span class="ta">${state.animal[p.id]}</span>${p.name}${count(p.id)===tasksFor(p.id).length?' <span class="tdone">⭐</span>':''}</button>`).join('');
+<span class="ta">${gubbe(state.animal[p.id],'m'+mood(p.id))}</span>${p.name}${count(p.id)===tasksFor(p.id).length?' <span class="tdone">'+pic('star')+'</span>':''}</button>`).join('');
 document.querySelectorAll('.player').forEach(el=>el.classList.toggle('active',el.id==='pl-'+activeTab));
 }
 document.getElementById('tabs').addEventListener('click',e=>{
@@ -659,46 +868,45 @@ PLAYERS.forEach(p=>{
 const el=document.createElement('section'); el.className='player '+p.cls; el.id='pl-'+p.id;
 el.innerHTML=`
 <div class="phead">
-<div class="avatar" data-p="${p.id}" title="Byt djur">${state.animal[p.id]}</div>
+<div class="avatar" data-p="${p.id}" title="Byt gubbe">${gubbe(state.animal[p.id])}<span class="zzz">z</span></div>
 <div><div class="pname">${p.name}</div>
-<div class="stars-total">⭐ <span class="st">${state.stars[p.id]}</span></div></div>
+<div class="stars-total">${pic('star')} <span class="st">${state.stars[p.id]}</span></div></div>
 </div>
 <div class="road">
-<div class="fill"></div><div class="lane"></div>
-${tasksFor(p.id).map((t,i,a)=>`<div class="dot" style="left:calc(6px + (100% - 104px) * ${(i+1)/a.length} + 22px)"></div>`).join('')}
-<div class="runner">${state.animal[p.id]}</div>
-<div class="goal">${MODE()==='kvall'?'🛏️':(dayText().goal||'🏫')}</div>
+${world(p.id,tasksFor(p.id).length)}
 </div>
 <div class="tasks">
 ${tasksFor(p.id).map(t=>`<button class="task" data-p="${p.id}" data-t="${t.id}">
 <span class="icon">${t.icon}</span><span class="lblwrap"><span class="label">${t.label}</span>${t.id==='ute'&&WEAR?`<span class="wear">${WEAR.items.map(k=>ITEMS[k].i).join('')}</span>`:''}</span><span class="check"></span></button>`).join('')}
 </div>
-<div class="finish">${MODE()==='kvall'?'😴 Klar för sängen! 🌙':(dayText().finish||'🎉 Klar för förskolan! 🎉')}</div>`;
+<div class="finish">${MODE()==='kvall'?'Klar för sängen!':(dayText().finish||'Klar för förskolan!')}</div>`;
 main.appendChild(el);
 update(p.id,false);
 });
 renderTabs();
+PLAYERS.forEach(p=>setMood(p.id));
 }
 function count(pid){return tasksFor(pid).filter(t=>state.done[pid][t.id]).length;}
-function update(pid){
+function update(pid,anim){
 const el=document.getElementById('pl-'+pid); const n=count(pid), frac=n/tasksFor(pid).length;
 el.querySelectorAll('.task').forEach(b=>{
 const d=!!state.done[pid][b.dataset.t]; b.classList.toggle('done',d);
-b.querySelector('.check').textContent=d?'⭐':''; b.classList.remove('hint');
+b.querySelector('.check').innerHTML=d?pic('star'):''; b.classList.remove('hint');
 });
 const next=el.querySelector('.task:not(.done)'); if(next) next.classList.add('hint');
-el.querySelectorAll('.dot').forEach((d,i)=>d.classList.toggle('on',i<n));
-el.querySelector('.fill').style.width=`calc((100% - 12px) * ${frac})`;
-el.querySelector('.runner').style.left=`calc(6px + (100% - 104px) * ${frac})`;
+el.querySelectorAll('.wstop').forEach((d,i)=>d.classList.toggle('on',i<n));
+el.querySelectorAll('.wl').forEach(w=>w.classList.toggle('off',frac>=(+w.dataset.i+1)/3-.001));
+moveRunner(pid,frac,anim);
 el.querySelector('.st').textContent=state.stars[pid];
 el.classList.toggle('done',n===tasksFor(pid).length);
 if(document.getElementById('tabs').children.length) renderTabs();
+setMood(pid);
 }
 function applyMode(){
 const ev=MODE()==='kvall';
 document.body.classList.toggle('night',ev);
-const th=specialFor(isoDate(new Date())); document.body.classList.toggle('winter',!!(th&&th.theme==='winter'));
-document.getElementById('title').textContent=ev?'🌙 Kvällsuppdraget ⭐':'☀️ Morgonuppdraget ☀️';
+applyScene();
+document.getElementById('title').innerHTML=ev?pic('mane')+' Kvällsuppdraget '+pic('star'):pic('w-sun')+' Morgonuppdraget '+pic('w-sun');
 document.getElementById('today').textContent=new Date().toLocaleDateString('sv-SE',{weekday:'long',day:'numeric',month:'long'}).replace(/^./,c=>c.toUpperCase())+(ev?' – snart dags att sova!':(dayText().sub||' – klara, färdiga, gå!'));
 document.querySelectorAll('#modesw button').forEach(b=>b.classList.toggle('active',b.dataset.m===MODE()));
 document.querySelector('meta[name=theme-color]').setAttribute('content',ev?'#0b1340':'#7fd3ff');
@@ -710,11 +918,6 @@ const b=e.target.closest('button'); if(!b) return;
 manualMode=b.dataset.m===autoMode()?null:{mode:b.dataset.m,auto:autoMode()};
 syncSession(); save(); applyMode(); render(); tone(b.dataset.m==='kvall'?440:660,0,.15,'triangle',.25);
 });
-(function(){const w=document.getElementById('winter');let h='';
-for(let i=0;i<40;i++){const sz=(10+Math.random()*16).toFixed(0);h+=`<span class="flake" style="left:${(Math.random()*100).toFixed(1)}%;font-size:${sz}px;animation-duration:${(7+Math.random()*9).toFixed(1)}s;animation-delay:-${(Math.random()*15).toFixed(1)}s;--dx:${(Math.random()*80-40).toFixed(0)}px">❄</span>`;}
-h+='<span class="snowman" style="left:4%">⛄</span><span class="snowman" style="right:6%">⛄</span><span class="snowman" style="left:46%;font-size:30px;bottom:30px">☃️</span>';
-h+='<span class="skier">⛷️</span><span class="skier" style="animation-delay:-9s;animation-duration:22s">🏂</span>';
-w.innerHTML=h;})();
 applyMode();
 main.addEventListener('click',e=>{
 const av=e.target.closest('.avatar'); if(av){openPicker(av.dataset.p);return;}
@@ -730,7 +933,7 @@ sndCheck(count(pid)-1);
 const n=count(pid);
 if(n<tasksFor(pid).length) say(PRAISE[Math.floor(Math.random()*PRAISE.length)]);
 }
-save(); update(pid);
+save(); update(pid,true); if(!wasDone) skutt(pid);
 if(!wasDone && count(pid)===tasksFor(pid).length && !state.celebrated[pid]){
 state.celebrated[pid]=true; save();
 setTimeout(()=>celebrate(pid),450);
@@ -739,11 +942,11 @@ setTimeout(()=>celebrate(pid),450);
 /* ---------- djurväljare ---------- */
 let pickFor=null;
 const picker=document.getElementById('picker');
-document.getElementById('pickerGrid').innerHTML=ANIMALS.map(a=>`<button>${a}</button>`).join('');
-function openPicker(pid){pickFor=pid;document.getElementById('pickerTitle').textContent=PLAYERS.find(p=>p.id===pid).name+', välj ditt djur!';picker.classList.add('show');tone(660,0,.12,'triangle',.2);}
+document.getElementById('pickerGrid').innerHTML=ANIMALS.map(a=>`<button data-a="${a}" aria-label="${CHAR_NAME[a]}">${gubbe(a)}</button>`).join('');
+function openPicker(pid){pickFor=pid;document.getElementById('pickerTitle').textContent=PLAYERS.find(p=>p.id===pid).name+', välj din gubbe!';picker.classList.add('show');tone(660,0,.12,'triangle',.2);}
 picker.addEventListener('click',e=>{
 const b=e.target.closest('button');
-if(b){state.animal[pickFor]=b.textContent;save();render();tone(880,0,.15,'triangle',.25);}
+if(b){state.animal[pickFor]=b.dataset.a;save();render();tone(880,0,.15,'triangle',.25);}
 picker.classList.remove('show');
 });
 /* ---------- firande ---------- */
@@ -751,44 +954,44 @@ const party=document.getElementById('party');
 let fireworksOn=false;
 /* ---------- egna firanden per gubbe: rörelse + det som regnar ---------- */
 const CHEER={
-'🪸':{a:'sway',e:['🫧','🐠','🫧'],dir:'up'},
-'🦀':{a:'scuttle',e:['🫧','🐚','🌊'],dir:'up'},
-'⛷️':{a:'slalom',e:['❄️','❄️','⛄'],dir:'down'},
-'🏂':{a:'flipjump',e:['❄️','❄️','⭐'],dir:'down'},
-'🦁':{a:'roar',e:['👑','⭐','✨'],dir:'down'},
-'🐻':{a:'wobble',e:['🍯','❤️','🍯'],dir:'down'},
-'🐯':{a:'pounce',e:['🧡','⭐','🐾'],dir:'down'},
-'🐶':{a:'hop',e:['🦴','❤️','🦴'],dir:'down'},
-'🐱':{a:'wiggle',e:['🧶','🐟','💕'],dir:'down'},
-'🐰':{a:'hop',e:['🥕','🥕','🌸'],dir:'down'},
-'🦊':{a:'pounce',e:['🍂','🍁','🍂'],dir:'down'},
-'🐼':{a:'roll',e:['🎋','🎋','💚'],dir:'down'},
-'🐸':{a:'hop',e:['🪷','💚','🪰'],dir:'down'},
-'🐵':{a:'swing',e:['🍌','🍌','🌴'],dir:'down'},
-'🦄':{a:'fly',e:['🌈','✨','💖'],dir:'down'},
-'🐲':{a:'fly',e:['🔥','🔥','✨'],dir:'up'},
-'🦖':{a:'stomp',e:['🌿','🌋','🦴'],dir:'down',shake:true},
-'🐧':{a:'waddle',e:['❄️','🐟','❄️'],dir:'down'},
-'🐨':{a:'swing',e:['🌿','🍃','🌿'],dir:'down'},
-'🚀':{a:'launch',e:['⭐','🌙','🪐'],dir:'down'},
-'🚗':{a:'drive',e:['💨','⭐','🏁'],dir:'down'},
-'🚒':{a:'drive',e:['💧','💧','🚨'],dir:'down'},
-'🦕':{a:'nod',e:['🌿','🍃','🌳'],dir:'down'},
-'🐙':{a:'wiggle',e:['🫧','🫧','🐠'],dir:'up'}
+'🪸':{a:'sway',e:['bubbla','fisk','bubbla'],dir:'up'},
+'🦀':{a:'scuttle',e:['bubbla','snacka','dropp'],dir:'up'},
+'⛷️':{a:'slalom',e:['flinga','flinga','snogubbe'],dir:'down'},
+'🏂':{a:'flipjump',e:['flinga','flinga','star'],dir:'down'},
+'🦁':{a:'roar',e:['krona','star','star'],dir:'down'},
+'🐻':{a:'wobble',e:['honung','hjarta','honung'],dir:'down'},
+'🐯':{a:'pounce',e:['hjarta','star','tass'],dir:'down'},
+'🐶':{a:'hop',e:['ben','hjarta','ben'],dir:'down'},
+'🐱':{a:'wiggle',e:['garn','fiskbla','hjartarosa'],dir:'down'},
+'🐰':{a:'hop',e:['morot','morot','blomma'],dir:'down'},
+'🦊':{a:'pounce',e:['hostlov','rottlov','hostlov'],dir:'down'},
+'🐼':{a:'roll',e:['bambu','bambu','hjartagron'],dir:'down'},
+'🐸':{a:'hop',e:['nackros','hjartagron','blad'],dir:'down'},
+'🐵':{a:'swing',e:['banan','banan','blad'],dir:'down'},
+'🦄':{a:'fly',e:['regnbage','star','hjartarosa'],dir:'down'},
+'🐲':{a:'fly',e:['eld','eld','star'],dir:'up'},
+'🦖':{a:'stomp',e:['blad','vulkan','ben'],dir:'down',shake:true},
+'🐧':{a:'waddle',e:['flinga','fiskbla','flinga'],dir:'down'},
+'🐨':{a:'swing',e:['blad','blad','blad'],dir:'down'},
+'🚀':{a:'launch',e:['star','mane','planet'],dir:'down'},
+'🚗':{a:'drive',e:['puff','star','flagga'],dir:'down'},
+'🚒':{a:'drive',e:['dropp','dropp','siren'],dir:'down'},
+'🦕':{a:'nod',e:['blad','blad','blad'],dir:'down'},
+'🐙':{a:'wiggle',e:['bubbla','bubbla','fisk'],dir:'up'}
 };
 let cheerTimer=null;
-function cheerFor(em){return CHEER[em]||{a:'hop',e:['⭐','✨','🎉'],dir:'down'};}
+function cheerFor(em){return CHEER[em]||{a:'hop',e:['star','star','hjarta'],dir:'down'};}
 function showCheer(list){
 const big=document.getElementById('partyBig');
-big.innerHTML=list.map((em,i)=>`<span class="pa a-${cheerFor(em).a}" style="animation-delay:${i*.25}s">${em}</span>`).join('');
+big.innerHTML=list.map((em,i)=>`<span class="pa a-${cheerFor(em).a}" style="animation-delay:${i*.25}s">${gubbe(em)}</span>`).join('');
 const all=[].concat(...list.map(em=>cheerFor(em).e.map(x=>[x,cheerFor(em).dir])));
 if(list.some(em=>cheerFor(em).shake)){const c=document.querySelector('.party .card');c.classList.remove('shakeall');void c.offsetWidth;c.classList.add('shakeall');}
 clearInterval(cheerTimer); let n=0;
 cheerTimer=setInterval(()=>{
 if(!party.classList.contains('show')||n++>36){clearInterval(cheerTimer);return;}
 const [ch,dir]=all[Math.floor(Math.random()*all.length)];
-const el=document.createElement('span'); el.className='fx-emo '+dir; el.textContent=ch;
-el.style.left=(Math.random()*92+2)+'%'; el.style.fontSize=(24+Math.random()*24)+'px';
+const el=document.createElement('span'); el.className='fx-emo '+dir; el.innerHTML=pic(ch);
+el.style.left=(Math.random()*92+2)+'%'; el.style.fontSize=(34+Math.random()*28)+'px';
 el.style.setProperty('--dx',(Math.random()*120-60)+'px'); el.style.setProperty('--rot',(Math.random()*720-360)+'deg');
 el.style.animationDuration=(3+Math.random()*2.5)+'s';
 document.body.appendChild(el); setTimeout(()=>el.remove(),6000);
@@ -803,7 +1006,7 @@ showCheer(both?[state.animal[pid],state.animal[other]]:[state.animal[pid]]);
 document.getElementById('partyTitle').textContent=both?(ev?'Båda är klara för natten!':'Båda är klara!'):(ev?'Sov gott '+p.name+'!':'Bra jobbat '+p.name+'!');
 const dest=dayText().dest||'för förskolan';
 document.getElementById('partyText').textContent=ev?(both?'Harald och Klas är redo för sängen!':'Du är redo för sängen!'):(both?'Harald och Klas är redo '+dest+'!':'Du är redo '+dest+'!');
-document.getElementById('partyStars').innerHTML=tasksFor(pid).map((t,i)=>`<span style="animation-delay:${.3+i*.15}s">⭐</span>`).join('');
+document.getElementById('partyStars').innerHTML=tasksFor(pid).map((t,i)=>`<span style="animation-delay:${.3+i*.15}s">${pic('star')}</span>`).join('');
 party.classList.add('show');
 sndFanfare(); say(ev?(both?'Hurra! Harald och Klas är klara för natten. Sov gott!':'Hurra '+p.name+'! Du är klar för natten. Sov gott!'):(dest!=='för förskolan'?(both?'Hurra! Harald och Klas är redo '+dest+'!':'Hurra '+p.name+'! Du är redo '+dest+'!'):(both?'Hurra! Harald och Klas är klara för förskolan!':'Hurra '+p.name+'! Du är klar för förskolan!')));
 fireworksOn=true; confetti(160);
@@ -914,7 +1117,7 @@ function endHold(){clearTimeout(holdT);resetBtn.classList.remove('holding');}
 resetBtn.addEventListener('pointerdown',startHold);
 ['pointerup','pointerleave','pointercancel'].forEach(ev=>resetBtn.addEventListener(ev,endHold));
 /* ny dag medan sidan står öppen */
-function tickMode(){ if(sessKey()!==state.sess){ syncSession(); save(); applyMode(); renderWeather(); render(); } if(isoDate(weatherDate())+placeFor(weatherDate()).name!==lastWKey){ renderWeather(); render(); fetchWeather(); } }
+function tickMode(){ if(sceneId()!==sceneKey){ applyScene(); render(); } if(sessKey()!==state.sess){ syncSession(); save(); applyMode(); renderWeather(); render(); } if(isoDate(weatherDate())+placeFor(weatherDate()).name!==lastWKey){ renderWeather(); render(); fetchWeather(); } }
 setInterval(tickMode,60000);
 renderWeather();
 render();
